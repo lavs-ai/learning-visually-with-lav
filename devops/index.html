@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Learn DevOps Visually</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F8FB; --surface:#FFFFFF; --surface2:#EEF3FA; --ink:#14243E; --muted:#5B6B82; --line:#DCE4EF;
+  --navy:#0F2A4A; --blue:#176BDB; --blue2:#E8F0FE; --teal:#0E9A7A; --amber:#E8930C; --amber-bg:#FFF3D6;
+  --red:#D64545; --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0B1524; --surface:#13233D; --surface2:#1A2E4D; --ink:#EEF3FA; --muted:#A9B8CE; --line:#2A3F5F; --blue2:#1E3A5F; --amber-bg:#3A2E12; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.55}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 56px}
+button{min-height:44px}
+code, .mono{font-family:"JetBrains Mono",monospace}
+
+/* HERO */
+.hero{background:var(--navy);color:#fff;border-radius:24px;padding:28px 24px 24px;overflow:hidden;position:relative}
+@media(prefers-color-scheme:dark){.hero{background:#0A1E38;border:1px solid var(--line)}}
+.hero h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.02em;max-width:700px}
+.hero h1 span{color:#7FB3FF}
+.hero p{color:#C7D6EE;max-width:640px;font-size:17px;margin:12px 0 0}
+.hero-visual{margin-top:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
+.hero-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hf{flex:1;min-width:92px;text-align:center;background:#fff;color:#14243E;border-radius:12px;padding:10px 6px}
+.hf b{display:block;font-size:22px}
+.hf span{font-size:12.5px;font-weight:700;line-height:1.25;display:block}
+.hf small{font-size:11px;color:#5B6B82}
+.arrow{color:#7FB3FF;font-weight:800;font-size:18px}
+.hero-note{font-size:13px;color:#9FB6D6;margin-top:10px}
+
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 0}
+@media(max-width:700px){.how{grid-template-columns:1fr}}
+.how-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;gap:12px}
+.how-num{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-family:Manrope}
+.how-card h3{font-size:16px}.how-card p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+
+/* SHELF */
+.section-head{margin:34px 0 6px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.section-head h2{font-size:24px;letter-spacing:-.01em}
+.section-head p{margin:0;color:var(--muted);max-width:520px}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+@media(max-width:900px){.shelf{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.shelf{grid-template-columns:repeat(2,1fr)}}
+.shelf-btn{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 10px 12px;text-align:left;cursor:pointer;color:var(--ink)}
+.shelf-btn:hover{border-color:var(--blue)}
+.shelf-btn .ic{font-size:28px;line-height:1}
+.shelf-btn b{display:block;margin-top:8px;font-family:Manrope;font-size:14.5px}
+.shelf-btn span{font-size:12.5px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+.shelf-btn.active{outline:3px solid var(--blue);outline-offset:1px}
+
+/* PANELS */
+.panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:22px;margin-top:16px;overflow:hidden}
+.panel.active{display:block}
+.panel-top{padding:22px 22px 0;display:flex;gap:16px;flex-wrap:wrap}
+.panel-top .big{font-size:44px}
+.panel-top h3{font-size:24px}
+.metaphor{font-size:16.5px;color:var(--muted);max-width:640px;margin-top:4px}
+.metaphor b{color:var(--ink)}
+.analogy-box{margin:16px 22px 0;background:var(--blue2);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+@media(max-width:600px){.analogy-box{grid-template-columns:1fr}.analogy-box .vs{transform:rotate(90deg)}}
+.analogy-box b{font-family:Manrope}
+.analogy-box p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.vs{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;margin:0 auto}
+.flow-wrap{padding:20px 22px 6px}
+.flow-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.flow{display:flex;gap:0;margin-top:10px}
+@media(max-width:760px){.flow{flex-direction:column}}
+.step{flex:1;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;cursor:pointer;position:relative}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin:0 auto 6px}
+.step b{font-size:13.5px;display:block;line-height:1.25}
+.step span{font-size:12px;color:var(--muted);display:block;margin-top:3px;line-height:1.35}
+.step.on{outline:3px solid var(--amber);background:var(--amber-bg)}
+.conn{align-self:center;padding:0 4px;color:var(--blue);font-weight:800}
+@media(max-width:760px){.conn{transform:rotate(90deg);padding:4px 0;margin:0 auto}}
+.step-detail{margin:12px 22px 0;border:1px dashed var(--blue);border-radius:12px;padding:12px 14px;font-size:14.5px;background:var(--surface)}
+.step-detail b{color:var(--blue)}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;padding:16px 22px 22px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px}
+.box h4{margin:0 0 8px;font-family:Manrope;font-size:14px}
+.cmd{background:#0F2A4A;color:#DCE9FF;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.cmd code{font-size:13px;color:#fff;display:block;overflow-wrap:anywhere}
+.cmd span{font-size:12.5px;color:#9FB6D6}
+.say{background:var(--amber-bg);border:1px solid #F0D48A;border-radius:14px;padding:14px}
+@media(prefers-color-scheme:dark){.say{border-color:#5A4A1E}}
+.say h4{margin:0 0 6px;font-family:Manrope;font-size:14px}
+.say p{margin:0;font-size:14.5px;font-style:italic}
+.now{margin-top:12px;border-radius:14px;padding:14px;background:#EAF7F1;border:1px solid #BFE8D6}
+@media(prefers-color-scheme:dark){.now{background:#123528;border-color:#1F5C44}}
+.now h4{margin:0 0 6px;font-family:Manrope;font-size:14px;color:#0B6B4F}
+@media(prefers-color-scheme:dark){.now h4{color:#6FE3BC}}
+.now p{margin:0;font-size:14px}
+.now ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+
+/* ROADMAP */
+.road{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px}
+.road-track{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.road-node{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.road-node em{font-style:normal}
+.road-arrow{color:var(--blue);font-weight:800}
+
+/* LATEST */
+.latest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:900px){.latest-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.latest-grid{grid-template-columns:1fr}}
+.latest-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.latest-card .tag{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+.latest-card h3{font-size:17px;margin:6px 0 6px}
+.latest-card p{font-size:14px;color:var(--muted);margin:0}
+.shift{margin-top:12px;display:grid;gap:6px}
+.shift div{border-radius:10px;padding:8px 10px;font-size:13.5px}
+.old{background:var(--surface2);color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:1px}
+.new{background:var(--blue2);font-weight:700}
+.why{margin-top:10px;font-size:13px !important;color:var(--ink) !important}
+.why b{color:var(--blue)}
+
+/* INTERVIEW */
+.interview{background:var(--navy);color:#fff;border-radius:22px;padding:24px;margin-top:28px}
+.interview h2{font-size:22px}
+.interview p{color:#C7D6EE}
+.formula{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.formula div{flex:1;min-width:130px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px}
+.formula b{display:block;font-size:14px}
+.formula span{font-size:13px;color:#C7D6EE}
+.foot{margin-top:22px;color:var(--muted);font-size:13.5px;text-align:center}
+</style>
+</head>
+<body>
+<div style="max-width:960px;margin:0 auto;padding:14px 20px 0;font-family:Manrope,system-ui,sans-serif;"><a href="../" style="color:#2E75B6;font-weight:700;text-decoration:none;font-size:15px;">← All tracks — Learning Visually with Lav</a></div>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Learn DevOps <span>Visually</span></h1>
+    <p>No textbook lines. Every topic is one everyday story, one flow you can see, and the exact words to say in an interview. Tap a topic below and follow the arrows.</p>
+    <div class="hero-visual" aria-label="The whole DevOps journey in one picture">
+      <div class="hero-flow">
+        <div class="hf"><b>💻</b><span>You write code</span><small>at your desk</small></div><div class="arrow">→</div>
+        <div class="hf"><b>📦</b><span>Pack it in a box</span><small>Docker</small></div><div class="arrow">→</div>
+        <div class="hf"><b>🤖</b><span>Robot checks it</span><small>CI / Jenkins</small></div><div class="arrow">→</div>
+        <div class="hf"><b>🏗️</b><span>Build the house</span><small>Terraform + Cloud</small></div><div class="arrow">→</div>
+        <div class="hf"><b>🚀</b><span>Live for users</span><small>monitor + fix</small></div>
+      </div>
+      <div class="hero-note">That one line above IS DevOps. Everything in this library is just zooming into one arrow at a time.</div>
+    </div>
+  </section>
+
+  <div class="how">
+    <div class="how-card"><div class="how-num">1</div><div><h3>See the story first</h3><p>Each topic starts with a kitchen, house, or post-office story. If the story makes sense, the tool will too.</p></div></div>
+    <div class="how-card"><div class="how-num">2</div><div><h3>Tap the flow steps</h3><p>Tap any step in a flow diagram to see what really happens there, in plain words — no jargon first.</p></div></div>
+    <div class="how-card"><div class="how-num">3</div><div><h3>Steal the “Say it” line</h3><p>Every topic ends with one sentence you can say as-is in an interview, plus what companies use today.</p></div></div>
+  </div>
+
+  <!-- SHELF -->
+  <div class="section-head">
+    <h2>Pick a topic — tap to open its picture</h2>
+    <p>10 topics from Abhishek Veeramalla’s Zero to Hero series, re-drawn in a layman way. General examples only — a simple <span class="mono">web-app</span> anyone in the world can follow.</p>
+  </div>
+  <div class="shelf" id="shelf" role="tablist" aria-label="Topics"></div>
+
+  <!-- PANELS injected pattern: each panel follows same structure -->
+  <div id="panels">
+
+  <!-- DEVOPS -->
+  <article class="panel" id="panel-devops" data-title="DevOps">
+    <div class="panel-top"><div class="big">🍳🚚</div><div><h3>DevOps — the kitchen that also delivers</h3><p class="metaphor"><b>Story:</b> Before, cooks (developers) made food and threw it over a wall to delivery boys (operations). Food got cold, orders got lost. <b>DevOps = cooks + delivery in one team, with one shared kitchen board.</b></p></div></div>
+    <div class="analogy-box"><div><b>Old way</b><p>“It works on my laptop!” → throw over wall → breaks in production</p></div><div class="vs">VS</div><div><b>DevOps way</b><p>Same team cooks, packs, delivers, and watches if customers liked it</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">The DevOps loop — it never stops, it circles</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Words you will hear — in plain English</h4><p style="margin:0;font-size:14.5px"><b>CI</b> = every code change is automatically cooked + tasted.<br><b>CD</b> = if it tastes good, it is automatically delivered.<br><b>Pipeline</b> = the fixed route every dish must travel. No shortcuts.</p></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“DevOps is not a tool. It is a way of working where dev and ops share one automated pipeline, so small changes go live fast and safely, and we monitor and improve in a loop.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><p>DevOps has grown into <b>Platform Engineering</b>: a platform team builds “golden paths” (ready-made roads) so developers self-serve infra from a portal like <b>Backstage</b> instead of raising tickets.</p></div></div></div>
+  </article>
+
+  <!-- LINUX -->
+  <article class="panel" id="panel-linux">
+    <div class="panel-top"><div class="big">🏠🔑</div><div><h3>Linux — the house every server lives in</h3><p class="metaphor"><b>Story:</b> A server is a house. <b>Linux is its rooms, doors, keys, and electricity.</b> Almost every cloud server runs Linux, so every DevOps job starts here.</p></div></div>
+    <div class="analogy-box"><div><b>Files = rooms &amp; cupboards</b><p><span class="mono">/home</span> your room · <span class="mono">/etc</span> house rules · <span class="mono">/var/log</span> the diary</p></div><div class="vs">=</div><div><b>Permissions = who holds which key</b><p>Read = can look · Write = can change · Execute = can enter &amp; run</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — something broke on a server. What do you do?</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Only 8 commands cover 80% of interviews</h4><div class="cmd"><code>ls -la &nbsp;·&nbsp; cd &nbsp;·&nbsp; cat / tail -f</code><span>look around · move · read a file / watch it live</span></div><div class="cmd"><code>chmod 755 file &nbsp;·&nbsp; chown user:group file</code><span>change keys · change owner</span></div><div class="cmd"><code>ps aux &nbsp;·&nbsp; top &nbsp;·&nbsp; df -h &nbsp;·&nbsp; free -m</code><span>what is running · CPU · disk full? · memory?</span></div><div class="cmd"><code>journalctl -u app -f &nbsp;·&nbsp; systemctl status app</code><span>read the diary · is the service alive?</span></div></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“When a service fails, I check status first, then logs with journalctl, then resources — disk, memory, CPU — in that order.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><p>Less manual SSH. Teams use <b>SSM / Bastion, Ansible, and immutable images</b> — fix the recipe, rebuild the house, don’t repair one room by hand.</p></div></div></div>
+  </article>
+
+  <!-- DOCKER -->
+  <article class="panel" id="panel-docker">
+    <div class="panel-top"><div class="big">🍱📦</div><div><h3>Docker — the lunchbox that tastes the same everywhere</h3><p class="metaphor"><b>Story:</b> Your app is food. On your laptop it tastes perfect, on the server it spoils — different kitchen. <b>Docker packs food + spoon + plate into one sealed lunchbox.</b> Same box, same taste, anywhere.</p></div></div>
+    <div class="analogy-box"><div><b>Image = sealed lunchbox (recipe frozen)</b><p>App + libraries + settings, packed once</p></div><div class="vs">→</div><div><b>Container = lunchbox opened &amp; being eaten</b><p>The same image, running right now</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — from recipe to running app</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Commands — translated</h4><div class="cmd"><code>docker build -t web-app:v1 .</code><span>Pack the lunchbox and label it v1</span></div><div class="cmd"><code>docker run -d -p 8080:80 web-app:v1</code><span>Open the box and serve it on door 8080</span></div><div class="cmd"><code>docker ps · docker logs &lt;id&gt; · docker exec -it &lt;id&gt; sh</code><span>Which boxes are open? · What did it say? · Peek inside</span></div><div class="cmd"><code>docker push myrepo/web-app:v1</code><span>Put the box in the big shared fridge (registry: Docker Hub / ECR / ACR)</span></div></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“A Dockerfile is the recipe, an image is the packed box, a container is a running box. That is how we kill ‘works on my machine’.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>Multi-stage builds</b> — smaller, safer boxes</li><li><b>Distroless / slim images</b> + <b>Trivy scan</b> before push</li><li>Docker on laptop, <b>Kubernetes or ECS</b> in production to manage 100s of boxes</li></ul></div></div></div>
+  </article>
+
+  <!-- AWS -->
+  <article class="panel" id="panel-aws">
+    <div class="panel-top"><div class="big">🏙️💡</div><div><h3>AWS — renting a whole city instead of building one</h3><p class="metaphor"><b>Story:</b> Need power, water, roads, and a shop? Don’t build a city. <b>Rent it from Amazon, pay only for what you use, leave when you want.</b> That is cloud, and AWS is the biggest city.</p></div></div>
+    <div class="analogy-box"><div><b>EC2 = rented house (server)</b><p>You pick size, you run your app inside</p></div><div class="vs">+</div><div><b>S3 = unlimited godown (storage)</b><p>Files, photos, backups — never “disk full”</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — a user opens your app on AWS. What happens?</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>The only 6 AWS names to learn first</h4><p style="margin:0;font-size:14.5px"><b>EC2</b> server · <b>S3</b> storage · <b>VPC</b> your private street / boundary · <b>IAM</b> ID cards &amp; keys — who can do what · <b>RDS</b> ready-made database · <b>CloudWatch</b> CCTV + alarm for everything</p></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“Route 53 brings the user in, the load balancer spreads traffic across EC2 or containers in a VPC, data sits in RDS and S3, IAM controls access, CloudWatch watches it all.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>Serverless + containers first:</b> Lambda, ECS Fargate, EKS over plain EC2</li><li><b>Bedrock + Amazon Q</b> for AI features and ops help</li><li><b>FinOps:</b> Graviton, Savings Plans, cost dashboards — bill is a team KPI now</li></ul></div></div></div>
+  </article>
+
+  <!-- AZURE -->
+  <article class="panel" id="panel-azure">
+    <div class="panel-top"><div class="big">🏙️🪟</div><div><h3>Azure — the same rented city, built by Microsoft</h3><p class="metaphor"><b>Story:</b> Same idea as AWS — rent the city. <b>Azure is Microsoft’s city.</b> Companies already on Microsoft 365, Windows, and .NET often pick Azure because everything speaks the same language.</p></div></div>
+    <div class="analogy-box"><div><b>Resource Group = one labelled tray</b><p>Everything for one app in one tray — delete the tray, delete the app</p></div><div class="vs">=</div><div><b>AKS = manager for 100s of lunchboxes</b><p>Kubernetes on Azure — starts, restarts, and scales containers for you</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — deploying web-app on Azure (AKS)</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>AWS name ↔ Azure name (same job)</h4><p style="margin:0;font-size:14.5px">EC2 ↔ <b>Virtual Machines</b> · S3 ↔ <b>Blob Storage</b> · ECR ↔ <b>ACR</b> · EKS ↔ <b>AKS</b> · IAM ↔ <b>Entra ID + RBAC</b> · CloudWatch ↔ <b>Azure Monitor</b></p></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“On Azure I work in a resource group, push the image to ACR, deploy to AKS with Helm, and watch it in Azure Monitor and Log Analytics.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>Azure OpenAI + AI Foundry</b> inside enterprise apps</li><li><b>Azure DevOps + GitHub Actions</b> together, Bicep alongside Terraform</li><li><b>Defender for Cloud</b> for security in one place</li></ul></div></div></div>
+  </article>
+
+  <!-- TERRAFORM -->
+  <article class="panel" id="panel-terraform">
+    <div class="panel-top"><div class="big">🧱📐</div><div><h3>Terraform — the building plan that builds itself</h3><p class="metaphor"><b>Story:</b> Clicking in a portal is like building a house by memory — nobody can rebuild it the same way. <b>Terraform is the written plan: give the plan to the builder, get the exact same house, every time, on AWS or Azure.</b></p></div></div>
+    <div class="analogy-box"><div><b>Your .tf file = the plan (desired state)</b><p>“I want 2 servers, 1 database, this network”</p></div><div class="vs">≠?</div><div><b>State file = photo of the real house today</b><p>If plan ≠ photo, Terraform shows the difference. That difference, when a human changed the real house by hand, is <b>DRIFT</b>.</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — the only 4 Terraform beats. Tap each one</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Commands — translated</h4><div class="cmd"><code>terraform init</code><span>Get the builder’s tools ready (providers, backend)</span></div><div class="cmd"><code>terraform plan</code><span>Show me exactly what will change. Nothing changes yet. READ THIS always.</span></div><div class="cmd"><code>terraform apply</code><span>Yes, build it. Updates the state photo after.</span></div><div class="cmd"><code>terraform destroy</code><span>Demolish everything this plan built. Use with fear.</span></div></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“Drift is when real infra no longer matches the state and code — usually a manual portal change. I detect it with plan, and I fix the code to match reality or apply to restore it. I never blind-apply over drift.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>OpenTofu</b> (open-source fork) alongside Terraform</li><li><b>Modules + Terragrunt</b>, remote state in S3 / Azure Blob with locking</li><li><b>Policy as code:</b> OPA / Checkov scan the plan before apply</li></ul></div></div></div>
+  </article>
+
+  <!-- PYTHON -->
+  <article class="panel" id="panel-python">
+    <div class="panel-top"><div class="big">🐍🛠️</div><div><h3>Python for DevOps — the helper who never gets bored</h3><p class="metaphor"><b>Story:</b> Checking 200 servers, renaming 1,000 files, reading logs daily — a human gets tired and makes mistakes. <b>Write it once in Python, the helper does it perfectly, every day, in seconds.</b></p></div></div>
+    <div class="analogy-box"><div><b>Script = written instructions for the helper</b><p>“Open this file, find errors, send me a summary”</p></div><div class="vs">→</div><div><b>boto3 = the helper’s hands for AWS</b><p>Python talks to AWS / Azure / APIs with boto3 &amp; requests</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — automating a boring daily job</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>What DevOps actually uses Python for</h4><p style="margin:0;font-size:14.5px">Log cleanup &amp; reports · Start/stop EC2 on schedule to save cost · Health checks &amp; alerts · Reading JSON/YAML configs · Calling APIs · Glue between tools in a pipeline</p></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“I use Python for automation glue — boto3 for AWS tasks, requests for APIs, and small scripts for log and cost reports — scheduled, logged, and idempotent so running twice is safe.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><p>Python now also powers <b>AI agents and Lambda functions</b>. Teams pair it with <b>uv / Ruff</b> for speed and let AI assistants draft the script — a human still reviews before it touches production.</p></div></div></div>
+  </article>
+
+  <!-- JENKINS -->
+  <article class="panel" id="panel-jenkins">
+    <div class="panel-top"><div class="big">🤵⚙️</div><div><h3>Jenkins — the robot butler who builds &amp; delivers</h3><p class="metaphor"><b>Story:</b> Every time code changes, someone must build it, test it, pack it, deliver it. <b>Jenkins is the butler who does those exact steps, in the exact order, every single time — even at 2 a.m.</b></p></div></div>
+    <div class="analogy-box"><div><b>Jenkinsfile = butler’s checklist, kept with the code</b><p>Stages written as code — build → test → scan → push → deploy</p></div><div class="vs">+</div><div><b>Agent = extra pair of hands</b><p>Heavy work runs on agent machines, not the butler’s desk (controller)</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — one pipeline run, stage by stage</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Two artifacts — don’t mix them (asked a lot!)</h4><p style="margin:0;font-size:14.5px"><b>Build artifact = the thing you ship:</b> the Docker image in ECR/ACR (the packed lunchbox).<br><b>Pipeline artifact = the thing passed between stages:</b> e.g. the Terraform plan file, test reports, the built .jar — the boarding pass handed gate to gate.</p></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“Our Jenkins pipeline is code — a Jenkinsfile with build, test, scan, push, and deploy stages on agents. If a stage fails, the pipeline stops and nothing reaches production.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li>Many teams moved to <b>GitHub Actions / GitLab CI / Azure DevOps</b> — same idea, less server babysitting</li><li>Jenkins still huge in banks &amp; enterprises; now run <b>on Kubernetes with shared libraries</b></li></ul></div></div></div>
+  </article>
+
+  <!-- DEVSECOPS -->
+  <article class="panel" id="panel-devsecops">
+    <div class="panel-top"><div class="big">🔐🏗️</div><div><h3>DevSecOps — locks fitted while building, not after the robbery</h3><p class="metaphor"><b>Story:</b> Old way: build the whole house, then call the lock-wala at the end. If the doors are wrong, rebuild everything. <b>DevSecOps = check locks at every stage — plan, code, pack, deliver.</b> This is called “shift left”.</p></div></div>
+    <div class="analogy-box"><div><b>Shift left = check early, when fixing is cheap</b><p>A typo found in code = 5 minutes. The same flaw found in production = a breach.</p></div><div class="vs">✓</div><div><b>Secrets = house keys</b><p>Never written in code. Kept in a vault — Vault / AWS Secrets Manager / Key Vault — and handed out at runtime.</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — security checks inside the same pipeline</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Scans — translated</h4><p style="margin:0;font-size:14.5px"><b>SAST</b> (SonarQube) reads your code · <b>SCA</b> (Snyk) checks borrowed libraries · <b>Trivy</b> scans the Docker box · <b>Checkov</b> scans the Terraform plan. High danger found = pipeline stops.</p></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“We shifted security left — SAST, dependency, image, and IaC scans run inside the pipeline, secrets live in a vault, and a critical finding fails the build.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>SBOM + signed images</b> (Cosign) — proof of what is inside the box</li><li><b>Zero-trust + policy as code</b> (OPA) and AI-assisted triage of findings</li></ul></div></div></div>
+  </article>
+
+  <!-- AI DEVOPS -->
+  <article class="panel" id="panel-ai">
+    <div class="panel-top"><div class="big">🧠🤖</div><div><h3>AI-Assisted DevOps — the smart co-pilot, not the pilot</h3><p class="metaphor"><b>Story:</b> A co-pilot watches 1,000 dials, spots the odd one, and suggests the fix. <b>The human pilot still decides — especially in production.</b> That is exactly how AI is used in DevOps today.</p></div></div>
+    <div class="analogy-box"><div><b>AI agent = junior engineer who never sleeps</b><p>Reads the alert, gathers logs, drafts the cause — then waits for your approval</p></div><div class="vs">⚠</div><div><b>Human gate = your signature before action</b><p>No auto-fix in prod without approval + audit log. Ever.</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — an alert at 3 a.m., with an AI co-pilot</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Where AI genuinely helps today</h4><p style="margin:0;font-size:14.5px">Writing &amp; explaining scripts and YAML · Summarising logs into one paragraph · Spotting cost waste · Drafting runbooks · Answering “why did this deploy fail?” from pipeline logs</p></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“I use AI as a co-pilot — Copilot and Amazon Q to draft and explain, and agents to triage alerts — with a human approval gate and a full audit log before anything changes in production.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>GitHub Copilot, Amazon Q Developer, Claude / ChatGPT</b> in daily DevOps work</li><li><b>AIOps:</b> anomaly detection + auto-remediation for safe, known fixes</li><li><b>Agentic workflows:</b> incident-triage agents with approval gates — exactly like your incident-triage project</li></ul></div></div></div>
+  </article>
+
+  </div><!-- /panels -->
+
+  <!-- ROADMAP -->
+  <div class="section-head"><h2>Your full learning road — in order</h2><p>Don’t learn randomly. Walk this road left to right. Each stop makes the next one easy.</p></div>
+  <div class="road">
+    <div style="font-size:28px">🗺️ <b style="font-family:Manrope">Start here → finish job-ready</b></div>
+    <div class="road-track">
+      <span class="road-node"><em>🏠</em> 1. Linux</span><span class="road-arrow">→</span>
+      <span class="road-node"><em>🔀</em> 2. Git</span><span class="road-arrow">→</span>
+      <span class="road-node"><em>🍱</em> 3. Docker</span><span class="road-arrow">→</span>
+      <span class="road-node"><em>🤵</em> 4. CI/CD · Jenkins / Actions</span><span class="road-arrow">→</span>
+      <span class="road-node"><em>🏙️</em> 5. AWS or Azure</span><span class="road-arrow">→</span>
+      <span class="road-node"><em>📐</em> 6. Terraform</span><span class="road-arrow">→</span>
+      <span class="road-node"><em>☸️</em> 7. Kubernetes</span><span class="road-arrow">→</span>
+      <span class="road-node"><em>🔐</em> 8. DevSecOps</span><span class="road-arrow">→</span>
+      <span class="road-node"><em>🧠</em> 9. AI + Platform</span>
+    </div>
+    <p style="color:var(--muted);font-size:14.5px;margin:14px 0 0">Rollback lives between every stop: in Kubernetes it is <span class="mono">kubectl rollout undo</span> / <span class="mono">helm rollback</span>, in Terraform it is “revert the code → plan → apply”, in GitOps beware — Argo CD will re-apply the broken version until you fix Git first.</p>
+  </div>
+
+  <!-- LATEST -->
+  <div class="section-head"><h2>Latest suggestions — what people &amp; companies actually use in 2026</h2><p>Interviewers love this part. Don’t just name the old tool — name the old tool <i>and</i> its modern partner.</p></div>
+  <div class="latest-grid">
+    <div class="latest-card"><div class="tag">CI/CD + GitOps</div><h3>Deliver with Git as the remote control</h3><p>Pipelines build and test. GitOps delivers — what is in Git is what runs in production.</p><div class="shift"><div class="old">Only Jenkins, manual deploy clicks</div><div class="new">→ GitHub Actions / Azure DevOps + Argo CD or Flux</div></div><p class="why"><b>Say:</b> “CI builds the image, GitOps syncs the cluster to Git. Rollback = revert the Git commit.”</p></div>
+    <div class="latest-card"><div class="tag">Platform Engineering</div><h3>Golden paths, not tickets</h3><p>Top trend replacing “pure DevOps” job posts. A platform team builds self-service roads.</p><div class="shift"><div class="old">Raise a ticket, wait 3 days for a server</div><div class="new">→ Backstage portal + Terraform modules, ready in minutes</div></div><p class="why"><b>Say:</b> “I build paved roads — secure, cost-checked templates developers can self-serve.”</p></div>
+    <div class="latest-card"><div class="tag">AI in DevOps</div><h3>Co-pilot in every team</h3><p>Copilot-style help is now normal for YAML, scripts, log summaries, and incident triage.</p><div class="shift"><div class="old">Reading 5,000 log lines alone at 3 a.m.</div><div class="new">→ AI agent triages + drafts cause, human approves fix</div></div><p class="why"><b>Say:</b> “AI drafts and triages. Humans approve anything that touches production.”</p></div>
+    <div class="latest-card"><div class="tag">Containers</div><h3>Kubernetes is the default stage</h3><p>Docker packs the box. Kubernetes is the manager who runs hundreds of boxes without drama.</p><div class="shift"><div class="old">One server, manual restarts</div><div class="new">→ EKS / AKS + Helm, rolling updates, zero downtime</div></div><p class="why"><b>Say:</b> “Rolling update swaps pods one by one — users never see downtime.”</p></div>
+    <div class="latest-card"><div class="tag">Observability + FinOps</div><h3>See everything, waste nothing</h3><p>Logs alone are not enough, and the cloud bill is now part of the engineering job.</p><div class="shift"><div class="old">Only logs, bill shock at month-end</div><div class="new">→ OpenTelemetry + Grafana, cost alerts from day 1</div></div><p class="why"><b>Say:</b> “Metrics, logs, and traces together — plus a budget alarm on every account.”</p></div>
+    <div class="latest-card"><div class="tag">Security</div><h3>Shift left + prove it</h3><p>Security moved inside the pipeline, with proof of what shipped.</p><div class="shift"><div class="old">Security check in the last week</div><div class="new">→ Trivy / Checkov in pipeline + signed images + SBOM</div></div><p class="why"><b>Say:</b> “A critical scan finding fails the build. No exceptions, no manual bypass.”</p></div>
+  </div>
+
+  <!-- INTERVIEW FORMULA -->
+  <section class="interview">
+    <h2>One formula to answer ANY flow question</h2>
+    <p>When an interviewer says “explain the deployment flow” or “prod broke, what now?” — walk these 4 boxes out loud, in order. You will sound structured even if the question is tough.</p>
+    <div class="formula">
+      <div><b>1 · What happened?</b><span>“The new version deployed and error rate spiked.”</span></div>
+      <div><b>2 · Stop the bleeding</b><span>Pause rollout, roll back first, investigate second.</span></div>
+      <div><b>3 · Prove it</b><span>Show logs, plan output, pipeline stage — not guesses.</span></div>
+      <div><b>4 · Prevent repeat</b><span>Add a scan, a test, an alarm, or a policy.</span></div>
+    </div>
+  </section>
+
+  <p class="foot">Concepts follow Abhishek Veeramalla’s Zero to Hero series — watch the videos on <a href="https://www.youtube.com/@AbhishekVeeramalla" target="_blank" rel="noopener">his YouTube channel</a>. All stories, flows, and examples here are original and general (<span class="mono">web-app</span>) so anyone, anywhere can follow them.</p>
+</div>
+
+<script>
+var TOPICS = [
+ {id:'devops', icon:'🔄', name:'DevOps', sub:'Kitchen + delivery, one team', steps:[
+   ['Plan','Decide the dish','Team picks a small change and writes it on the shared board. Small = safe.'],
+   ['Code','Cook it','Developer writes code and pushes it to Git. Git is the recipe book everyone shares.'],
+   ['Build + Test','Taste it automatically','CI builds the app and runs tests. Bad taste? Stop here, nothing moves forward.'],
+   ['Release + Deploy','Deliver it','The packed app is delivered to production the same automated way, every time.'],
+   ['Monitor','Watch the customer','Dashboards and alerts watch health. Feedback goes back to Plan. The loop repeats.']]},
+ {id:'linux', icon:'🐧', name:'Linux', sub:'The house every server lives in', steps:[
+   ['1 · Status','Is it alive?','systemctl status — is the service running, stopped, or crashing in a loop?'],
+   ['2 · Logs','Read the diary','journalctl / tail the log file. The last error line usually names the culprit.'],
+   ['3 · Resources','Is the house full?','df -h (disk), free -m (memory), top (CPU). A full disk breaks more apps than bad code.'],
+   ['4 · Permissions','Wrong key?','ls -la + chmod / chown. “Permission denied” is a key problem, not an app problem.'],
+   ['5 · Fix + Verify','Fix, then prove it','Apply the smallest fix, restart the service, and watch the logs go clean.']]},
+ {id:'docker', icon:'🐳', name:'Docker', sub:'The lunchbox — same taste anywhere', steps:[
+   ['Dockerfile','Write the recipe','A short text file: base, copy app, install, start command. Anyone can re-cook it.'],
+   ['Build','Pack the box','docker build creates the image — app + everything it needs, sealed and labelled v1.'],
+   ['Push','Store in the fridge','docker push puts the image in a registry (ECR / ACR / Docker Hub) so any server can pull it.'],
+   ['Run','Open & serve','docker run starts a container from the image. One image, many containers.'],
+   ['Scale / Manage','100s of boxes?','One box is easy. Hundreds need a manager — that manager is Kubernetes or ECS.']]},
+ {id:'aws', icon:'☁️', name:'AWS', sub:'Rent a whole city from Amazon', steps:[
+   ['Route 53','The address book','User types your site name. Route 53 (DNS) points them to the right city gate.'],
+   ['Load Balancer','The traffic police','Spreads visitors evenly across servers so no single server drowns.'],
+   ['EC2 / Containers','The shops','Your app actually runs here — on rented servers or containers inside your VPC.'],
+   ['RDS + S3','Memory + godown','RDS holds structured data (orders, users). S3 holds files (photos, backups).'],
+   ['CloudWatch','CCTV + alarm','Watches CPU, errors, and cost. Rings the alarm before users complain.']]},
+ {id:'azure', icon:'🔷', name:'Azure', sub:'The same city, by Microsoft', steps:[
+   ['Resource Group','One labelled tray','All resources for web-app sit in one group: rg-web-app. Clean, deletable, auditable.'],
+   ['ACR','The fridge','Azure Container Registry stores your Docker image, next door to the cluster.'],
+   ['AKS','The box manager','Azure Kubernetes Service runs your containers — scales and restarts them for you.'],
+   ['Helm Deploy','Hand over the plan','Helm charts (values per env: SIT, UAT, Prod) tell AKS exactly what to run.'],
+   ['Azure Monitor','CCTV + alarm','Metrics + Log Analytics watch the app. Alerts fire before users notice.']]},
+ {id:'terraform', icon:'🏗️', name:'Terraform', sub:'The plan that builds itself', steps:[
+   ['Write .tf','Draw the plan','You declare the end result in code: servers, network, database. Not the clicks — the outcome.'],
+   ['init','Fetch the tools','Downloads the AWS/Azure provider and connects to remote state. Run once per project.'],
+   ['plan','Preview — touch nothing','Shows + create, ~ change, − destroy, and exposes DRIFT. This is your safety net. Read it line by line.'],
+   ['apply','Build it','Only after plan is approved. Creates/updates real infra and refreshes the state photo.'],
+   ['Drift check','Did a human cheat?','Someone clicked in the portal? Next plan shows the mismatch. Fix code or re-apply — never ignore it.']]},
+ {id:'python', icon:'🐍', name:'Python', sub:'The helper who never gets bored', steps:[
+   ['Name the boring job','One job, clearly','“Every morning, list EC2 instances running all night and email me.” One job per script.'],
+   ['Write the script','Instructions, step by step','Python + boto3 for AWS, requests for APIs, open/read for files and logs.'],
+   ['Test small','One server first','Run it on one test resource. Check the output by eye before trusting it.'],
+   ['Schedule it','Set the alarm clock','Cron, EventBridge, or a pipeline stage runs it daily — no human reminder needed.'],
+   ['Log everything','Keep the receipt','Every run writes what it did. If it fails at 3 a.m., the log tells you why.']]},
+ {id:'jenkins', icon:'🤵', name:'Jenkins', sub:'The robot butler pipeline', steps:[
+   ['Trigger','Doorbell rings','A git push or webhook wakes Jenkins. No human starts it by hand.'],
+   ['Build','Butler cooks','Compiles code / builds the Docker image on an agent machine.'],
+   ['Test + Scan','Taste + inspect','Unit tests, SonarQube, Trivy. Any failure = pipeline stops, prod stays safe.'],
+   ['Push','Stock the fridge','The passing image is pushed to ECR/ACR with a version tag. This image is the build artifact.'],
+   ['Deploy','Serve it','Helm / kubectl deploys the exact tagged image. Same image that passed tests — never a rebuild.']]},
+ {id:'devsecops', icon:'🔐', name:'DevSecOps', sub:'Locks fitted while building', steps:[
+   ['Code scan','Check the recipe','SAST (SonarQube) reads code for flaws while it is still cheap to fix.'],
+   ['Library scan','Check the ingredients','SCA (Snyk) flags borrowed libraries with known holes. Update or replace them.'],
+   ['IaC scan','Check the house plan','Checkov reads the Terraform plan — public S3 bucket? Pipeline fails before apply.'],
+   ['Image scan','Check the packed box','Trivy scans the Docker image. Critical hole = no push, no deploy.'],
+   ['Secrets in vault','Keys in the safe','Passwords come from a vault at runtime. A key in Git is treated as already leaked — rotate it.']]},
+ {id:'ai', icon:'🧠', name:'AI DevOps', sub:'Smart co-pilot, human pilot', steps:[
+   ['Alert fires','A dial goes red','CPU spike / deploy failed. The alert opens an incident automatically.'],
+   ['Agent gathers','Co-pilot collects facts','Logs, recent deploys, metrics — summarised into one short brief in seconds.'],
+   ['Agent suggests','“Likely cause: …”','It proposes the cause and the fix, with evidence. It changes nothing yet.'],
+   ['Human approves','Pilot signs','You approve, edit, or reject. Approval (or rejection) is written to the audit log.'],
+   ['Fix + Learn','Close the loop','Approved fix runs, result is logged, and the runbook gets smarter for next time.']]}
+];
+
+var shelf = document.getElementById('shelf');
+TOPICS.forEach(function(t, i){
+  var b = document.createElement('button');
+  b.className = 'shelf-btn' + (i===0 ? ' active' : '');
+  b.setAttribute('role','tab');
+  b.innerHTML = '<span class="ic">'+t.icon+'</span><b>'+t.name+'</b><span>'+t.sub+'</span>';
+  b.addEventListener('click', function(){ showTopic(t.id); });
+  shelf.appendChild(b);
+
+  var panel = document.getElementById('panel-'+t.id);
+  var flow = panel.querySelector('.flow');
+  var detail = panel.querySelector('.step-detail');
+  t.steps.forEach(function(s, j){
+    if(j>0){ var c=document.createElement('div'); c.className='conn'; c.textContent='→'; flow.appendChild(c); }
+    var d = document.createElement('div');
+    d.className = 'step' + (j===0 ? ' on' : '');
+    d.setAttribute('role','button'); d.setAttribute('tabindex','0');
+    d.innerHTML = '<div class="n">'+(j+1)+'</div><b>'+s[0]+'</b><span>'+s[1]+'</span>';
+    function pick(){
+      flow.querySelectorAll('.step').forEach(function(x){x.classList.remove('on')});
+      d.classList.add('on');
+      detail.innerHTML = '<b>'+s[0]+' — </b>'+s[2];
+    }
+    d.addEventListener('click', pick);
+    d.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); }});
+    flow.appendChild(d);
+    if(j===0){ detail.innerHTML = '<b>'+s[0]+' — </b>'+s[2]; }
+  });
+});
+function showTopic(id){
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('active', p.id==='panel-'+id); });
+  var btns = shelf.querySelectorAll('.shelf-btn');
+  TOPICS.forEach(function(t,i){ btns[i].classList.toggle('active', t.id===id); });
+  document.getElementById('panel-'+id).scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+showTopic('devops');
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.style.scrollBehavior = 'auto';
+}
+</script>
+</body>
+</html>

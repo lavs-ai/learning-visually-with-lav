@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Learning Visually with Lav</title>
+<meta name="description" content="Hard tech, taught with pictures, stories and flows. Learn DevOps visually — more tracks coming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#14173f; --blue:#2E75B6; --emerald:#10B981; --ink:#1a1a2e; --muted:#5b6478; --card:#ffffff; --bg:#f4f6fb; --border:#e3e8f2; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#eef1f8; --muted:#a7b0c4; --card:#1b2142; --bg:#0f1230; --border:#2a3160; } }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Manrope',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header.hero { background:var(--navy); color:#fff; padding:64px 0 56px; text-align:center; }
+  header.hero h1 { font-size:clamp(32px,6vw,52px); font-weight:800; line-height:1.15; }
+  header.hero h1 span { color:#7db9e8; }
+  header.hero p { margin:16px auto 0; max-width:620px; font-size:18px; color:#cdd6ee; }
+  .pill { display:inline-block; background:var(--emerald); color:#fff; font-weight:700; font-size:13px; padding:6px 14px; border-radius:999px; margin-bottom:18px; }
+  h2 { font-size:26px; margin:44px 0 6px; color:var(--navy); }
+  @media (prefers-color-scheme: dark) { h2 { color:#fff; } }
+  .sub { color:var(--muted); margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; }
+  .card.live { border:2px solid var(--blue); }
+  .card h3 { font-size:19px; margin-bottom:6px; }
+  .card p { color:var(--muted); font-size:15px; flex:1; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:12px; }
+  .tag.live { background:#e3f0fc; color:var(--blue); }
+  .tag.soon { background:#eef1f6; color:var(--muted); }
+  @media (prefers-color-scheme: dark) { .tag.live { background:#22345e; } .tag.soon { background:#262c4e; } }
+  .btn { display:inline-block; margin-top:16px; background:var(--blue); color:#fff; font-weight:700; text-decoration:none; padding:11px 20px; border-radius:10px; text-align:center; }
+  .btn:hover { opacity:.9; }
+  .btn.ghost { background:transparent; color:var(--blue); border:2px solid var(--blue); cursor:default; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; margin-top:20px; }
+  .step { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
+  .step b { font-size:28px; color:var(--blue); display:block; margin-bottom:4px; }
+  footer { margin:56px 0 32px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:14px; text-align:center; }
+  footer a { color:var(--blue); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="pill">VISUAL LEARNING, MADE SIMPLE</span>
+    <h1>Learning Visually <span>with Lav</span></h1>
+    <p>Hard tech, taught with pictures, stories and flows you can tap through. No textbook pages. Every topic ends with a line you can say out loud in an interview.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>Tracks</h2>
+  <p class="sub">Pick a track and start tapping. One story at a time.</p>
+  <div class="grid">
+    <div class="card live">
+      <span class="tag live">LIVE NOW</span>
+      <h3>Learn DevOps Visually</h3>
+      <p>10 topics as everyday stories — DevOps is a kitchen, Docker is a lunchbox, Terraform is a building plan. Each with a 5-step flow, plain-English commands and an interview line.</p>
+      <a class="btn" href="devops/">Start learning DevOps →</a>
+    </div>
+    <div class="card">
+      <span class="tag soon">COMING SOON</span>
+      <h3>Kubernetes, Visually</h3>
+      <p>Pods, Deployments, Services and Helm — drawn as things you already know, with the real commands underneath.</p>
+      <a class="btn ghost">Coming soon</a>
+    </div>
+    <div class="card">
+      <span class="tag soon">COMING SOON</span>
+      <h3>AWS, Visually</h3>
+      <p>EC2, S3, IAM, VPC and serverless — a rented city you can walk through, with the bill explained in plain words.</p>
+      <a class="btn ghost">Coming soon</a>
+    </div>
+    <div class="card">
+      <span class="tag soon">COMING SOON</span>
+      <h3>AI Agents, Visually</h3>
+      <p>How agents think, use tools, ask a human, and keep an audit trail — the robot butler, step by step.</p>
+      <a class="btn ghost">Coming soon</a>
+    </div>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><strong>Pick a track</strong><br>Start with DevOps. Each track is 10 topics, in order.</div>
+    <div class="step"><b>2</b><strong>Tap the story</strong><br>Every topic is a picture and a 5-step flow in plain English — no jargon first.</div>
+    <div class="step"><b>3</b><strong>Say it out loud</strong><br>Each topic ends with one interview line, plus the real command it stands for.</div>
+  </div>
+</main>
+
+<footer class="wrap">
+  Built by <a href="https://github.com/lavs-ai">Lavanya Bangari</a> — cloud &amp; DevOps engineer, Melbourne.<br>
+  Also at <a href="https://agentcarecloud.com/">AgentCare Cloud</a> · <a href="https://github.com/lavs-ai/learning-visually-with-lav">View the repo on GitHub</a>
+</footer>
+</body>
+</html>
