@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Kubernetes Track — Learn Visually with Lav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F8FB; --surface:#FFFFFF; --surface2:#EEF3FA; --ink:#14243E; --muted:#5B6B82; --line:#DCE4EF;
+  --navy:#0F2A4A; --blue:#176BDB; --blue2:#E8F0FE; --teal:#0E9A7A; --amber:#E8930C; --amber-bg:#FFF3D6;
+  --red:#D64545; --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0B1524; --surface:#13233D; --surface2:#1A2E4D; --ink:#EEF3FA; --muted:#A9B8CE; --line:#2A3F5F; --blue2:#1E3A5F; --amber-bg:#3A2E12; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.55}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 56px}
+button{min-height:44px}
+code, .mono{font-family:"JetBrains Mono",monospace}
+
+/* HERO */
+.hero{background:var(--navy);color:#fff;border-radius:24px;padding:28px 24px 24px;overflow:hidden;position:relative}
+@media(prefers-color-scheme:dark){.hero{background:#0A1E38;border:1px solid var(--line)}}
+.hero .track-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7FB3FF;border:1px solid rgba(127,179,255,.45);border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.02em;max-width:720px}
+.hero h1 span{color:#7FB3FF}
+.hero p{color:#C7D6EE;max-width:660px;font-size:17px;margin:12px 0 0}
+.hero-visual{margin-top:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
+.hero-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hf{flex:1;min-width:92px;text-align:center;background:#fff;color:#14243E;border-radius:12px;padding:10px 6px}
+.hf b{display:block;font-size:22px}
+.hf span{font-size:12.5px;font-weight:700;line-height:1.25;display:block}
+.hf small{font-size:11px;color:#5B6B82}
+.arrow{color:#7FB3FF;font-weight:800;font-size:18px}
+.hero-note{font-size:13px;color:#9FB6D6;margin-top:10px}
+.hero-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero-stats span{font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px}
+
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 0}
+@media(max-width:700px){.how{grid-template-columns:1fr}}
+.how-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;gap:12px}
+.how-num{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-family:Manrope}
+.how-card h3{font-size:16px}.how-card p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+
+/* SHELF */
+.section-head{margin:34px 0 6px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.section-head h2{font-size:24px;letter-spacing:-.01em}
+.section-head p{margin:0;color:var(--muted);max-width:520px}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:900px){.shelf{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.shelf{grid-template-columns:repeat(2,1fr)}}
+.shelf-btn{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 10px 12px;text-align:left;cursor:pointer;color:var(--ink);position:relative;font-family:inherit}
+.shelf-btn:hover{border-color:var(--blue)}
+.shelf-btn .ic{font-size:28px;line-height:1}
+.shelf-btn b{display:block;margin-top:8px;font-family:Manrope;font-size:14.5px}
+.shelf-btn span{font-size:12.5px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+.shelf-btn.active{outline:3px solid var(--blue);outline-offset:1px}
+.shelf-btn .tick{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:none;place-items:center;font-size:12px;font-weight:800}
+.shelf-btn .tick.show{display:grid}
+
+/* PANELS */
+.panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:22px;margin-top:16px;overflow:hidden}
+.panel.active{display:block}
+.panel-top{padding:22px 22px 0;display:flex;gap:16px;flex-wrap:wrap}
+.panel-top .big{font-size:44px}
+.panel-top h3{font-size:24px}
+.metaphor{font-size:16.5px;color:var(--muted);max-width:640px;margin-top:4px}
+.metaphor b{color:var(--ink)}
+.analogy-box{margin:16px 22px 0;background:var(--blue2);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+@media(max-width:600px){.analogy-box{grid-template-columns:1fr}.analogy-box .vs{transform:rotate(90deg)}}
+.analogy-box b{font-family:Manrope}
+.analogy-box p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.vs{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;margin:0 auto}
+.flow-wrap{padding:20px 22px 6px}
+.flow-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.flow{display:flex;gap:0;margin-top:10px}
+@media(max-width:760px){.flow{flex-direction:column}}
+.step{flex:1;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;cursor:pointer;position:relative;transition:background .3s ease}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin:0 auto 6px}
+.step b{font-size:13.5px;display:block;line-height:1.25}
+.step span{font-size:12px;color:var(--muted);display:block;margin-top:3px;line-height:1.35}
+.step.on{outline:3px solid var(--amber);background:var(--amber-bg)}
+.conn{align-self:center;padding:0 4px;color:var(--blue);font-weight:800}
+@media(max-width:760px){.conn{transform:rotate(90deg);padding:4px 0;margin:0 auto}}
+.step-detail{margin:12px 22px 0;border:1px dashed var(--blue);border-radius:12px;padding:12px 14px;font-size:14.5px;background:var(--surface)}
+.step-detail b{color:var(--blue)}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;padding:16px 22px 22px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px}
+.box h4{margin:0 0 8px;font-family:Manrope;font-size:14px}
+.box p.plain{margin:0;font-size:14.5px}
+.cmd{background:#0F2A4A;color:#DCE9FF;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.cmd code{font-size:13px;color:#fff;display:block;overflow-wrap:anywhere}
+.cmd span{font-size:12.5px;color:#9FB6D6}
+.say{background:var(--amber-bg);border:1px solid #F0D48A;border-radius:14px;padding:14px}
+@media(prefers-color-scheme:dark){.say{border-color:#5A4A1E}}
+.say h4{margin:0 0 6px;font-family:Manrope;font-size:14px}
+.say p{margin:0;font-size:14.5px;font-style:italic}
+.now{margin-top:12px;border-radius:14px;padding:14px;background:#EAF7F1;border:1px solid #BFE8D6}
+@media(prefers-color-scheme:dark){.now{background:#123528;border-color:#1F5C44}}
+.now h4{margin:0 0 6px;font-family:Manrope;font-size:14px;color:#0B6B4F}
+@media(prefers-color-scheme:dark){.now h4{color:#6FE3BC}}
+.now p{margin:0;font-size:14px}
+.now ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+
+/* PLAYER */
+.playbar{display:flex;align-items:center;gap:8px;margin-top:12px}
+.pbtn{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1px solid var(--navy);background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.pbtn.ghost{background:var(--surface);color:var(--navy);border-color:var(--line)}
+@media(prefers-color-scheme:dark){.pbtn.ghost{color:var(--ink)}}
+.pbtn svg{width:15px;height:15px;fill:currentColor;display:block}
+.pbtn:focus-visible,.opt:focus-visible,.dbtn:focus-visible,.chip:focus-visible,.fc:focus-visible,.tchip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pstatus{font-size:13px;font-weight:700;color:var(--muted);margin-left:2px}
+
+/* QUIZ */
+.quiz{margin:2px 22px 22px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface2)}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.quiz-head h4{margin:0;font-family:Manrope;font-size:15px}
+.quiz-badge{font-size:12.5px;font-weight:800;color:var(--teal);display:none}
+.quiz-badge.show{display:inline}
+.quiz-sub{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.q{margin-top:16px}
+.qtext{font-weight:700;font-size:15px;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14.5px;color:var(--ink);font-family:inherit;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--teal);background:#E7F6F0;font-weight:700}
+.opt.wrong{border-color:var(--red);background:#FDECEC}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123528}.opt.wrong{background:#3D1D1D}}
+.qexp{display:none;margin:8px 0 0;font-size:13.5px}
+.qexp.show{display:block}
+.qexp b{color:var(--blue)}
+.quiz-result{display:none;margin-top:16px;border-radius:12px;padding:12px 14px;background:var(--surface);border:1px dashed var(--blue);font-size:14.5px}
+.quiz-result.show{display:block}
+.retake{margin-top:10px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:0 16px;cursor:pointer;font-weight:700;font-family:inherit;font-size:14px}
+
+/* TERMINAL */
+.term-wrap{background:var(--navy);border-radius:22px;padding:22px;margin-top:16px;color:#fff}
+@media(prefers-color-scheme:dark){.term-wrap{background:#0A1E38;border:1px solid var(--line)}}
+.term-wrap h2{font-size:22px}
+.term-wrap .term-sub{color:#C7D6EE;margin:8px 0 0;max-width:640px;font-size:15.5px}
+.term{background:#081A30;border:1px solid rgba(255,255,255,.16);border-radius:14px;margin-top:16px;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.1)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#E5604F}.dot.y{background:#E8B93C}.dot.g{background:#3FB970}
+.term-bar span{font-size:12.5px;color:#9FB6D6;font-family:"JetBrains Mono",monospace;margin-left:6px}
+.term-out{padding:14px 16px 6px;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.65;color:#DCE9FF;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow-y:auto}
+.term-out .t-cmd{color:#fff;font-weight:700}
+.term-out .t-ok{color:#7FE3B0}
+.term-out .t-bad{color:#FFB4B4}
+.term-out .t-warn{color:#FFD479}
+.term-out .t-dim{color:#8FA8C8}
+.term-in{display:flex;align-items:center;gap:8px;padding:10px 16px 14px}
+.term-in .prompt{font-family:"JetBrains Mono",monospace;color:#7FE3B0;font-weight:700;font-size:14px}
+.term-in input{flex:1;background:transparent;border:0;color:#fff;font-family:"JetBrains Mono",monospace;font-size:14px;outline:none;min-height:40px;padding:0}
+.term-in input::placeholder{color:#5F7BA3}
+.term-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tchip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:8px 14px;font-family:"JetBrains Mono",monospace;font-size:12.5px;cursor:pointer;min-height:40px}
+.tchip:hover{border-color:#7FB3FF}
+.term-hint{font-size:13px;color:#9FB6D6;margin-top:12px}
+
+/* INCIDENT */
+.incident{background:var(--surface);border:1px solid var(--line);border-radius:22px;margin-top:16px;overflow:hidden}
+.incident-head{padding:22px 22px 0;display:flex;gap:16px;flex-wrap:wrap}
+.incident-head .big{font-size:44px}
+.incident-head h3{font-size:24px}
+.incident-head .metaphor{max-width:660px}
+.inc-steps{padding:18px 22px 6px;display:grid;gap:10px}
+.inc-step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.inc-step .n{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-family:Manrope;font-size:14px}
+.inc-step.ok .n{background:var(--teal)}
+.inc-step h4{margin:2px 0 4px;font-family:Manrope;font-size:15.5px}
+.inc-step p{margin:0;font-size:14.5px;color:var(--muted)}
+.inc-step p b{color:var(--ink)}
+.inc-step .cmd{margin:10px 0 0}
+.inc-say{margin:6px 22px 22px}
+
+/* DECK */
+.deck-wrap{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px}
+.deck-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.deck-top b{font-family:Manrope;font-size:16px}
+.deck-prog{display:flex;align-items:center;gap:10px}
+.pbar{width:140px;height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.pfill{height:100%;background:var(--teal);width:0;transition:width .4s ease}
+#ptext{font-size:13px;color:var(--muted);font-weight:700}
+.fc-scene{perspective:1200px;max-width:560px;margin:16px auto 0}
+.fc{position:relative;width:100%;height:260px;transform-style:preserve-3d;transition:transform .55s ease;cursor:pointer;background:none;border:0;padding:0;text-align:inherit;font-family:inherit;color:inherit;width:100%}
+@media(max-width:560px){.fc{height:310px}}
+.fc.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto}
+.fc-front{background:var(--navy);color:#fff}
+.fc-back{background:var(--blue2);color:var(--ink);transform:rotateY(180deg);border:1px solid var(--line)}
+.fc-icon{font-size:38px;line-height:1}
+.fc-name{font-family:Manrope;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-top:8px}
+.fc-q{font-family:Manrope;font-size:20px;font-weight:700;margin:8px 0 0;line-height:1.3}
+.fc-a{font-size:16px;margin:8px 0 0;line-height:1.45}
+.fc-hint{font-size:12px;margin-top:14px;opacity:.75;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.fc-done{margin-top:12px;font-size:13px;font-weight:800;color:var(--teal)}
+.fc-done.no{color:var(--muted)}
+.deck-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.dbtn{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:0 16px;cursor:pointer;font-weight:700;font-family:inherit;font-size:14px}
+.dbtn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.deck-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center}
+.chip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);font-family:inherit;min-height:38px}
+.chip .ck{color:var(--teal);display:none}
+.chip.done .ck{display:inline}
+.chip.cur{outline:2px solid var(--blue);outline-offset:1px}
+@media (prefers-reduced-motion: reduce){.fc{transition:none}.pfill{transition:none}.step{transition:none}}
+
+/* ROADMAP + INTERVIEW */
+.road{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px}
+.road-track{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.road-node{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;min-height:40px}
+.road-node em{font-style:normal}
+.road-node.here{outline:3px solid var(--blue);outline-offset:1px}
+.road-arrow{color:var(--blue);font-weight:800}
+.interview{background:var(--navy);color:#fff;border-radius:22px;padding:24px;margin-top:16px}
+@media(prefers-color-scheme:dark){.interview{background:#0A1E38;border:1px solid var(--line)}}
+.interview h2{font-size:22px}
+.interview p{color:#C7D6EE}
+.formula{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.formula div{flex:1;min-width:130px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px}
+.formula b{display:block;font-size:14px}
+.formula span{font-size:13px;color:#C7D6EE}
+.foot{margin-top:22px;color:var(--muted);font-size:13.5px;text-align:center}
+</style>
+</head>
+<body>
+<div style="max-width:960px;margin:0 auto;padding:14px 20px 0;font-family:Manrope,system-ui,sans-serif;"><a href="../" style="color:#2E75B6;font-weight:700;text-decoration:none;font-size:15px;">← All tracks — Learning Visually with Lav</a></div>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="track-tag">Learning Visually with Lav · Track 2</span>
+    <h1>Kubernetes — the manager of <span>100s of lunchboxes</span></h1>
+    <p>Docker packs one app into one box. Kubernetes runs hundreds of those boxes across many machines — starting them, healing them, scaling them — while you just declare what you want. This track teaches it the visual way: one harbour story, real kubectl commands, and one real 2 a.m. incident.</p>
+    <div class="hero-visual" aria-label="The whole cluster in one picture">
+      <div class="hero-flow">
+        <div class="hf"><b>🧑‍💻</b><span>You declare</span><small>kubectl apply</small></div><div class="arrow">→</div>
+        <div class="hf"><b>🏛️</b><span>Control plane</span><small>the harbour office</small></div><div class="arrow">→</div>
+        <div class="hf"><b>📒</b><span>etcd remembers</span><small>desired state</small></div><div class="arrow">→</div>
+        <div class="hf"><b>🗓️</b><span>Scheduler places</span><small>pods onto nodes</small></div><div class="arrow">→</div>
+        <div class="hf"><b>🚢</b><span>Nodes do the work</span><small>kubelet runs pods</small></div>
+      </div>
+      <div class="hero-note">That one line IS Kubernetes. Every topic below zooms into one part of it — and the office never stops checking that reality matches the register.</div>
+    </div>
+    <div class="hero-stats"><span>☸️ 8 visual topics</span><span>⌨️ A practice kubectl terminal</span><span>🚨 1 full incident story</span><span>🃏 Flashcards + quizzes</span></div>
+  </section>
+
+  <div class="how">
+    <div class="how-card"><div class="how-num">1</div><div><h3>See the harbour first</h3><p>Every topic starts with the harbour story. If the story makes sense, the component will too — no jargon first.</p></div></div>
+    <div class="how-card"><div class="how-num">2</div><div><h3>Type real commands</h3><p>The practice terminal below runs a pretend AKS cluster. Break things freely — delete a pod and watch Kubernetes heal it.</p></div></div>
+    <div class="how-card"><div class="how-num">3</div><div><h3>Survive the incident</h3><p>Finish with a real CrashLoopBackOff story, step by step — the exact order an engineer follows at 2 a.m.</p></div></div>
+  </div>
+
+  <!-- SHELF -->
+  <div class="section-head">
+    <h2>Pick a topic — tap to open its picture</h2>
+    <p>The 8 Kubernetes topics that cover most interviews, in the order to learn them. Finish a topic's quiz to tick it off.</p>
+  </div>
+  <div class="shelf" id="shelf" role="tablist" aria-label="Topics"></div>
+
+  <div id="panels">
+
+  <!-- CLUSTER -->
+  <article class="panel" id="panel-cluster">
+    <div class="panel-top"><div class="big">⚓🏛️</div><div><h3>The Cluster — one harbour, one office, many ships</h3><p class="metaphor"><b>Story:</b> A harbour has an office that keeps a register — which ships should be sailing, carrying what. The ships do the actual sailing. <b>A Kubernetes cluster is that harbour: a control plane (the office) plus worker nodes (the ships).</b></p></div></div>
+    <div class="analogy-box"><div><b>Control plane = the harbour office</b><p>Decides and remembers. Runs no customer cargo itself</p></div><div class="vs">+</div><div><b>Nodes = the ships</b><p>Real machines (VMs) where your pods actually run</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — life of one kubectl apply. Tap each step</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>The office staff — in plain English</h4><p class="plain"><b>API server</b> = the front desk. Every request comes here first; nothing bypasses it.<br><b>etcd</b> = the register book. The single source of truth for desired state.<br><b>Scheduler</b> = assigns each new pod to a ship with room.<br><b>Controller manager</b> = the inspector who keeps comparing the register with reality.<br><b>kubelet</b> = each ship's captain — starts pods, reports back.</p></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“Kubernetes is a control loop. I declare desired state through the API server, it is stored in etcd, the scheduler places pods on nodes, kubelet runs them, and controllers keep reality matching the declaration.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>Managed control planes:</b> AKS, EKS, GKE run the office for you — you manage nodes and workloads</li><li><b>GitOps:</b> Argo CD / Flux keep the cluster matched to Git, not to someone's laptop</li></ul></div></div></div>
+  </article>
+
+  <!-- PODS -->
+  <article class="panel" id="panel-pods">
+    <div class="panel-top"><div class="big">🛖📦</div><div><h3>Pods — the smallest cabin in the harbour</h3><p class="metaphor"><b>Story:</b> A container never sails alone in Kubernetes. It lives in a <b>pod — a small cabin that one or more containers share</b>: same address, same cupboards, born and gone together. The pod, not the container, is the smallest unit Kubernetes manages.</p></div></div>
+    <div class="analogy-box"><div><b>Pod = the cabin</b><p>One IP address, one lifecycle, shared storage</p></div><div class="vs">=</div><div><b>Containers = roommates</b><p>Share the cabin's door (network) and fridge (volumes) — talk over localhost</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — the life of a pod, from request to serving users</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Commands — translated</h4><div class="cmd"><code>kubectl get pods</code><span>List the cabins — status, restarts, age at a glance</span></div><div class="cmd"><code>kubectl describe pod web-app-…</code><span>The pod's full story — where it lives, what happened to it (Events)</span></div><div class="cmd"><code>kubectl logs web-app-…</code><span>What the app inside is saying right now</span></div><div class="cmd"><code>kubectl exec -it web-app-… -- sh</code><span>Step inside the cabin and look around</span></div></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“A pod is the smallest deployable unit — one or more containers sharing network and storage. Pods are mortal and replaceable, so we never manage them by hand; a Deployment owns them.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>Probes are non-negotiable:</b> readiness gates traffic, liveness restarts a stuck app</li><li><b>Resource requests/limits</b> on every pod — the scheduler and your bill both depend on them</li></ul></div></div></div>
+  </article>
+
+  <!-- DEPLOYMENTS -->
+  <article class="panel" id="panel-deploy">
+    <div class="panel-top"><div class="big">👥🔁</div><div><h3>Deployments — the shift manager who never sleeps</h3><p class="metaphor"><b>Story:</b> You tell the manager: “always 3 cashiers on the floor.” One calls in sick? The manager sends a replacement before you even notice. <b>A Deployment keeps exactly the number of pod copies (replicas) you declared — and swaps them one by one when you release a new version.</b></p></div></div>
+    <div class="analogy-box"><div><b>Deployment = the manager</b><p>Owns the promise: “3 copies of this pod, always”</p></div><div class="vs">→</div><div><b>ReplicaSet = the roster</b><p>The manager's list that actually creates and replaces the pods</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — a rolling update, pod by pod, zero downtime</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Commands — translated</h4><div class="cmd"><code>kubectl get deployments · kubectl get rs</code><span>The managers · the rosters they run</span></div><div class="cmd"><code>kubectl rollout status deployment/web-app</code><span>Is the swap finished, or still mid-flight?</span></div><div class="cmd"><code>kubectl rollout history deployment/web-app</code><span>Every version this deployment has ever run</span></div><div class="cmd"><code>kubectl rollout undo deployment/web-app</code><span>The return ticket — back to the previous version</span></div><div class="cmd"><code>kubectl scale deployment/web-app --replicas=5</code><span>“Manager — make it 5 cashiers.” Done in seconds</span></div></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“A Deployment manages ReplicaSets to keep the declared number of pods running. Updates roll — new pods become Ready before old ones are removed — and rollout undo takes us straight back if the new version misbehaves.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>HPA</b> scales replicas automatically on CPU / requests — the manager hires by demand</li><li><b>Canary releases</b> with Argo Rollouts / Flagger: 5% of users first, then everyone</li></ul></div></div></div>
+  </article>
+
+  <!-- SERVICES -->
+  <article class="panel" id="panel-services">
+    <div class="panel-top"><div class="big">☎️🚪</div><div><h3>Services &amp; Ingress — the phone number that never changes</h3><p class="metaphor"><b>Story:</b> Pods are temp workers — they come, go, and get a new phone number every shift. Customers can't chase that. <b>A Service is the company's front-desk number: it never changes, and it always connects you to a healthy worker.</b> Ingress is the receptionist who routes by the name you ask for.</p></div></div>
+    <div class="analogy-box"><div><b>Service = the front-desk number</b><p>One stable IP + DNS name, however many pods sit behind it</p></div><div class="vs">+</div><div><b>Ingress = the receptionist</b><p>“shop.example.com goes here, api.example.com goes there” — plus the HTTPS lock</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — one user request, from browser to pod</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>The 3 Service types — in plain English</h4><p class="plain"><b>ClusterIP</b> = internal extension. Only inside the building (the default).<br><b>NodePort</b> = a side door with a fixed number, open on every node.<br><b>LoadBalancer</b> = the main gate — the cloud gives you a real load balancer with a public address.<br><br>Pods are found by <b>labels</b>: the Service watches its label, and the endpoints list updates itself as pods come and go.</p></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“Pods are ephemeral, so a Service gives them one stable virtual IP and DNS name and load-balances across the pods matching its label selector. Ingress sits in front for host- and path-based routing and TLS.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>Gateway API</b> is the successor to Ingress — same receptionist job, cleaner rules</li><li><b>Ingress controllers:</b> NGINX, and cloud-native ones like Azure Application Gateway for AKS</li></ul></div></div></div>
+  </article>
+
+  <!-- CONFIG -->
+  <article class="panel" id="panel-config">
+    <div class="panel-top"><div class="big">🗒️🔐</div><div><h3>ConfigMaps &amp; Secrets — seasoning outside the lunchbox</h3><p class="metaphor"><b>Story:</b> Same packed lunchbox, different seasoning in every house. You don't re-cook the box for each home — <b>settings live outside the image.</b> Ordinary settings go on the notice board (ConfigMap). Passwords go in the safe (Secret).</p></div></div>
+    <div class="analogy-box"><div><b>ConfigMap = the notice board</b><p>URLs, feature flags, file paths — visible, not sensitive</p></div><div class="vs">≠</div><div><b>Secret = the safe</b><p>Passwords, tokens, certificates — handled with care, never in Git or the image</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — how a setting travels from file to running pod</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Commands — translated</h4><div class="cmd"><code>kubectl create configmap app-config --from-literal=API_URL=https://…</code><span>Pin a setting to the notice board</span></div><div class="cmd"><code>kubectl get configmaps · kubectl get secrets</code><span>What's on the board · what's in the safe (names only)</span></div><div class="cmd"><code>kubectl describe configmap app-config</code><span>Read the board — used to debug “wrong setting” incidents</span></div><p class="plain" style="margin-top:10px">Honest note: a Secret is only base64-encoded — <b>encoding is not encryption</b>. Real safety comes from RBAC, encryption at rest, and external vaults.</p></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“Config lives outside the image, so the exact same image promotes from SIT to UAT to Prod — only the ConfigMap and Secret values change per environment. Env-var changes need a pod restart to take effect.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>External Secrets Operator</b> pulls from Azure Key Vault / AWS Secrets Manager into the cluster</li><li><b>Sealed Secrets / SOPS</b> for GitOps-safe encrypted secrets in Git</li></ul></div></div></div>
+  </article>
+
+  <!-- NAMESPACES / RBAC -->
+  <article class="panel" id="panel-rbac">
+    <div class="panel-top"><div class="big">🏢🪪</div><div><h3>Namespaces &amp; RBAC — floors of the building, badges for the doors</h3><p class="metaphor"><b>Story:</b> One office building, many floors. Dev works on floor 2, UAT on floor 3, production on floor 5 — same building, no stepping on each other. <b>Namespaces are the floors. RBAC is the badge system: who may open which doors.</b></p></div></div>
+    <div class="analogy-box"><div><b>Namespace = a floor</b><p>dev · sit · uat · prod, or one floor per team — names only need to be unique per floor</p></div><div class="vs">+</div><div><b>RBAC = the badge rules</b><p>Role = which doors · Binding = whose badge opens them</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — every API request passes the badge check</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Commands — translated</h4><div class="cmd"><code>kubectl get namespaces</code><span>List the floors of the building</span></div><div class="cmd"><code>kubectl get pods -n uat</code><span>Look at one floor only — the -n flag is the floor number</span></div><div class="cmd"><code>kubectl auth can-i delete pods -n prod</code><span>Ask the badge system BEFORE trying: yes or no?</span></div><div class="cmd"><code>kubectl get rolebindings -n prod</code><span>Whose badges open the production doors?</span></div></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“Namespaces partition one cluster for teams or environments. RBAC then controls who can do what inside them — a Role lists verbs on resources, a RoleBinding grants it, and I always follow least privilege: view in prod by default, edit only where needed.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>Cloud identity wired in:</b> Entra ID on AKS, IAM on EKS — one badge for cloud and cluster</li><li><b>Policy engines</b> (Kyverno / Gatekeeper) stop bad YAML at the door, before it runs</li></ul></div></div></div>
+  </article>
+
+  <!-- HELM -->
+  <article class="panel" id="panel-helm">
+    <div class="panel-top"><div class="big">🧩🛋️</div><div><h3>Helm — the flat-pack kit for whole applications</h3><p class="metaphor"><b>Story:</b> A real app is not one YAML file — it's a Deployment, a Service, an Ingress, config, all matching. <b>Helm is the flat-pack furniture kit: one box (a chart) with every part and the instructions, and a small card where you pick the colour (values).</b> Same kit builds the SIT room, the UAT room, and production — only the card changes.</p></div></div>
+    <div class="analogy-box"><div><b>Chart = the flat-pack kit</b><p>Templates for every object the app needs, with blanks to fill</p></div><div class="vs">+</div><div><b>values.yaml = your choices card</b><p>Image tag, replicas, URLs — one file per environment</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — one chart, three environments, zero re-cooking</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Commands — translated</h4><div class="cmd"><code>helm list -A</code><span>Every kit built in this cluster, and its version</span></div><div class="cmd"><code>helm install web-app ./chart -f values-uat.yaml -n uat</code><span>Build the kit in the UAT room, with the UAT choices card</span></div><div class="cmd"><code>helm upgrade web-app ./chart -f values-uat.yaml -n uat</code><span>Same kit, new choices or new version — applied in place</span></div><div class="cmd"><code>helm rollback web-app 1 -n uat</code><span>Rebuild exactly how revision 1 was. The return ticket, Helm-style</span></div><div class="cmd"><code>helm template ./chart -f values-uat.yaml</code><span>Read the finished instructions WITHOUT building — the plan before the apply</span></div></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“Helm is Kubernetes' package manager. A chart templates all the app's objects, and a values file per environment fills the blanks — I have written charts from scratch for SIT and UAT, so one chart deploys everywhere and only values change.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>Charts delivered by GitOps:</b> Argo CD runs the helm upgrade for you on every Git change</li><li><b>OCI registries</b> (ACR / ECR) now store charts next to the images they deploy</li></ul></div></div></div>
+  </article>
+
+  <!-- TROUBLESHOOTING -->
+  <article class="panel" id="panel-debug">
+    <div class="panel-top"><div class="big">🔍🩺</div><div><h3>Troubleshooting — the detective's fixed order</h3><p class="metaphor"><b>Story:</b> A good detective never guesses. Same order, every case: <b>look at the scene, read the witness statements, hear the suspect's own words, then check the paperwork.</b> Kubernetes debugging is exactly that order — and it solves most pod problems in minutes.</p></div></div>
+    <div class="analogy-box"><div><b>The status word is the first clue</b><p>Pending · ImagePullBackOff · CrashLoopBackOff · OOMKilled — each one points at a different culprit</p></div><div class="vs">→</div><div><b>describe + logs close the case</b><p>Events say what Kubernetes did. Logs say what the app said. Together they rarely lie</p></div></div>
+    <div class="flow-wrap"><div class="flow-label">Flow — the detective's order. It is the incident story below, in miniature</div><div class="flow"></div></div>
+    <div class="step-detail">Tap a step above to see it in plain words.</div>
+    <div class="cols"><div class="box"><h4>Read the status word like a detective</h4><p class="plain"><b>Pending</b> = no node has room, or a rule blocks placement → check resources &amp; events.<br><b>ImagePullBackOff</b> = the image can't be fetched → wrong name/tag, or registry login missing.<br><b>CrashLoopBackOff</b> = the app starts, then exits → read <span class="mono">logs --previous</span>.<br><b>OOMKilled</b> = the app ate more memory than its limit → raise the limit or fix the leak.<br><b>Running but not reachable</b> = check the Service selector labels and endpoints.</p></div><div><div class="say"><h4>🗣️ Say it in interview</h4><p>“I work in a fixed order: get pods for the status word, describe for the events, logs — with --previous for crashed containers — for the app's own error, then config, image and resources. The status word usually names the family of the problem before I read a single log line.”</p></div><div class="now"><h4>✦ What companies use now — 2026</h4><ul><li><b>kubectl debug</b> attaches a temporary toolbox container to a sick pod — no restart needed</li><li><b>AI log triage</b> drafts the likely cause; the detective order is how you verify it</li></ul></div></div></div>
+  </article>
+
+  </div><!-- /panels -->
+
+  <!-- TERMINAL -->
+  <div class="section-head">
+    <h2>⌨️ The practice terminal — real commands, pretend cluster</h2>
+    <p>A small pretend AKS cluster that behaves like the real thing. One pod in it is sick. Your job: find it, diagnose it, fix it — the detective's order from the Troubleshooting topic.</p>
+  </div>
+  <section class="term-wrap">
+    <h2>kubectl practice — break anything, it heals</h2>
+    <p class="term-sub">Tap a command chip or type your own and press Enter. Start with <span class="mono">kubectl get pods</span>. Nothing here is real — but every command is.</p>
+    <div class="term">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>lav@aks-prod-cluster — kubectl practice</span></div>
+      <div class="term-out" id="termOut" aria-live="polite"></div>
+      <div class="term-in"><span class="prompt">$</span><input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a kubectl command… (try: help)" aria-label="Type a kubectl command"></div>
+    </div>
+    <div class="term-chips" id="termChips"></div>
+    <p class="term-hint">Psst — the sick pod is fixable from here. Diagnose it first (get pods → describe → logs), then the fix is <span class="mono">kubectl set env deployment/api DATABASE_URL=postgres://db:5432/app</span></p>
+  </section>
+
+  <!-- INCIDENT -->
+  <div class="section-head">
+    <h2>🚨 Incident Story — the API that would not stay up</h2>
+    <p>A true-shaped story: the exact shape of a real production incident, walked in the detective's order. Names changed, commands real.</p>
+  </div>
+  <section class="incident">
+    <div class="incident-head"><div class="big">🌙📟</div><div><h3>2:07 a.m. — “API pods not ready”</h3><p class="metaphor">A config change went out at 6 p.m. Everything looked fine. By 2 a.m. the API was down, the alert fired, and one engineer — coffee in hand — opened a terminal. <b>This is exactly what she did, in order.</b></p></div></div>
+    <div class="inc-steps">
+      <div class="inc-step"><div class="n">1</div><div><h4>The scene — what is actually broken?</h4><p>First command, always the same. Three web pods are fine. The API pod tells the story: <b>CrashLoopBackOff, 14 restarts</b> — it starts, dies, restarts, dies. The cluster itself is healthy; one app is sick.</p><div class="cmd"><code>kubectl get pods</code><span>api-5c8f7d9b6-w3r7k &nbsp; 0/1 &nbsp; CrashLoopBackOff &nbsp; 14 &nbsp; 3h</span></div></div></div>
+      <div class="inc-step"><div class="n">2</div><div><h4>The witnesses — what did Kubernetes see?</h4><p><span class="mono">describe</span> shows the Events: the image pulled fine (so it is <b>not</b> ImagePullBackOff), the container started — then exited, again and again: <b>“Back-off restarting failed container.”</b> Kubernetes is doing its job. The app is choosing to die.</p><div class="cmd"><code>kubectl describe pod api-5c8f7d9b6-w3r7k</code><span>Warning &nbsp; BackOff &nbsp; Back-off restarting failed container</span></div></div></div>
+      <div class="inc-step"><div class="n">3</div><div><h4>The suspect speaks — why does it exit?</h4><p>The live container is gone, so read the <b>previous</b> one's last words. One line ends the mystery: the app refuses to start because a setting it needs — <b>DATABASE_URL</b> — is missing. The 6 p.m. config change had dropped it.</p><div class="cmd"><code>kubectl logs api-5c8f7d9b6-w3r7k --previous</code><span>FATAL: DATABASE_URL is not set — refusing to start</span></div></div></div>
+      <div class="inc-step"><div class="n">4</div><div><h4>The fix — put the setting back</h4><p>No code change, no new image. Restore the missing setting on the deployment and let the rollout do the rest — new pods start <b>with</b> the setting, prove Ready, and only then replace the crash-looping ones.</p><div class="cmd"><code>kubectl set env deployment/api DATABASE_URL=postgres://db:5432/app</code><span>deployment.apps/api env updated</span></div></div></div>
+      <div class="inc-step ok"><div class="n">✓</div><div><h4>Verify, then write it down — 2:19 a.m.</h4><p><span class="mono">kubectl get pods</span>: every pod <b>Running</b>, rollout complete, API answering again. Twelve minutes, start to finish. Then the part juniors skip: a short postmortem note and a <b>liveness alert on missing config</b>, so next time the 6 p.m. change pages at 6:05 p.m. — not 2 a.m.</p><div class="cmd"><code>kubectl rollout status deployment/api</code><span>deployment "api" successfully rolled out</span></div></div></div>
+    </div>
+    <div class="say inc-say"><h4>🗣️ Say it in interview — “Tell me about a production incident”</h4><p>“Our API went into CrashLoopBackOff after a config change. I checked describe first — the image pulled fine, so it wasn't a pull problem — then logs --previous showed the app exiting on a missing DATABASE_URL. I restored the env value on the deployment, watched the rollout until all pods were Ready, and added a config check so it would page at deploy time, not at 2 a.m.”</p></div>
+  </section>
+
+  <!-- DECK -->
+  <div class="section-head">
+    <h2>Flashcard review deck — one key card per topic</h2>
+    <p>Flip each card and say the answer out loud before you check it — that is how interview answers are built.</p>
+  </div>
+  <section class="deck-wrap">
+    <div class="deck-top"><b>☸️ Kubernetes deck</b><div class="deck-prog"><div class="pbar"><div class="pfill" id="pfill"></div></div><span id="ptext">0 of 8 topics ticked</span></div></div>
+    <div class="fc-scene">
+      <button class="fc" id="fc" type="button" aria-label="Flashcard. Activate to flip.">
+        <span class="fc-face fc-front"><span class="fc-icon" id="fcIcon">☸️</span><span class="fc-name" id="fcName">Cluster</span><span class="fc-q" id="fcQ"></span><span class="fc-hint">Tap to flip</span></span>
+        <span class="fc-face fc-back"><span class="fc-name" id="fcNameB">The answer</span><span class="fc-a" id="fcA"></span><span class="fc-done" id="fcDone"></span></span>
+      </button>
+    </div>
+    <div class="deck-controls">
+      <button class="dbtn" id="dcPrev" type="button">← Prev</button>
+      <button class="dbtn primary" id="dcFlip" type="button">Flip card</button>
+      <button class="dbtn" id="dcNext" type="button">Next →</button>
+      <button class="dbtn" id="dcShuffle" type="button">🔀 Shuffle</button>
+      <span class="pstatus" id="deckCount" style="align-self:center"></span>
+    </div>
+    <div class="deck-chips" id="deckChips"></div>
+  </section>
+
+  <!-- INTERVIEW FORMULA -->
+  <section class="interview">
+    <h2>One formula to answer ANY Kubernetes question</h2>
+    <p>Almost every interview answer in this track is the same four beats. Learn the beats; the details hang off them.</p>
+    <div class="formula">
+      <div><b>1 · Declare</b><span>“I state the desired state in YAML — I never order steps.”</span></div>
+      <div><b>2 · Compare</b><span>“Controllers compare desired vs actual, stored in etcd.”</span></div>
+      <div><b>3 · Act</b><span>“The scheduler places, kubelet runs, controllers correct.”</span></div>
+      <div><b>4 · Repeat</b><span>“The loop never stops — that is the self-healing.”</span></div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="road">
+    <h2 style="font-size:20px">Your learning road — where this track sits</h2>
+    <div class="road-track">
+      <span class="road-node"><em>🛠️</em> Track 1 · DevOps ✓</span><span class="road-arrow">→</span>
+      <span class="road-node here"><em>☸️</em> Track 2 · Kubernetes — you are here</span><span class="road-arrow">→</span>
+      <span class="road-node"><em>☁️</em> Track 3 · AWS — coming next</span><span class="road-arrow">→</span>
+      <span class="road-node"><em>🏗️</em> Track 4 · Terraform</span>
+    </div>
+    <p style="margin:14px 0 0;color:var(--muted);font-size:14.5px">Finished the DevOps track first? The two share one story: the lunchbox Docker packs is the same lunchbox this harbour sails. <a href="https://lavs-ai.github.io/learning-visually-with-lav/devops/">Open the DevOps track</a> · <a href="https://github.com/lavs-ai/learning-visually-with-lav">The whole library on GitHub</a></p>
+  </section>
+
+  <p class="foot">Learning Visually with Lav — Kubernetes Track. Stories first, commands second, jargon last. Practice cluster is pretend; every command in it is real.</p>
+</div>
+
+<script>
+var TOPICS = [
+ {id:'cluster', icon:'☸️', name:'The Cluster', sub:'One harbour, office + ships', steps:[
+   ['You declare','kubectl apply -f app.yaml','You hand the office a written order: “Run 3 copies of my app.” You describe the WHAT, never the HOW or the WHERE.'],
+   ['API server','The front desk checks it','Every request enters here. It checks your badge (auth), validates the order, and only then accepts it.'],
+   ['etcd','Written in the register','The accepted order becomes the desired state in etcd — the cluster’s single source of truth. Lose the register, lose the harbour.'],
+   ['Scheduler','Pick a ship with room','For each new pod, the scheduler picks a node with enough CPU and memory free — and no rule against it.'],
+   ['Kubelet + controllers','Work starts, watching never stops','The node’s kubelet pulls the image and starts the pod. Controllers keep comparing register vs reality, forever.']]},
+ {id:'pods', icon:'🛖', name:'Pods', sub:'The smallest cabin', steps:[
+   ['Pending','Waiting for a ship','The pod exists on paper. The scheduler is looking for a node with room. Stuck here? Usually no node fits — check resources.'],
+   ['ContainerCreating','Cabin being built','A node accepted the pod. kubelet is pulling the image and preparing storage and network.'],
+   ['Running','Roommates at work','Containers are up. The app is alive — but “running” is not yet “ready for customers.”'],
+   ['Ready','Probes say yes','The readiness probe passes, so the pod joins the Service and starts receiving real traffic.'],
+   ['Gone — and replaced','Pods are mortal','Node dies, pod is deleted, update rolls — the pod disappears. Its owner (a Deployment) simply creates a fresh one.']]},
+ {id:'deploy', icon:'👥', name:'Deployments', sub:'The shift manager', steps:[
+   ['Declare replicas: 3','“Always 3 cashiers”','Your YAML promises a number. The Deployment creates a ReplicaSet to hold that promise.'],
+   ['ReplicaSet creates pods','The roster fills','3 identical pods appear, spread across nodes. Same image, same config, interchangeable.'],
+   ['A pod dies','Nobody panics','Node failure, deletion, a crash — the ReplicaSet notices the count drop within seconds.'],
+   ['Replacement appears','Promise kept','A fresh pod is created automatically. This is self-healing — the demo in the terminal below.'],
+   ['New version? Roll it','One by one, never all at once','Change the image and a new ReplicaSet scales up while the old one scales down. Bad release? rollout undo — the return ticket.']]},
+ {id:'services', icon:'☎️', name:'Services & Ingress', sub:'The number that never changes', steps:[
+   ['Pods keep changing','New shift, new numbers','Every pod gets its own IP — and pods are replaced constantly. Chasing pod IPs is a losing game.'],
+   ['Service stands still','One number for the team','The Service gets one stable IP and a DNS name like web-app.default.svc — it never changes.'],
+   ['Labels do the matchmaking','“Who works this desk?”','The Service selects pods by label. The endpoints list updates itself as pods come and go.'],
+   ['Traffic is spread','No worker drowns','Requests are load-balanced across the healthy, Ready pods behind the Service.'],
+   ['Ingress routes by name','The receptionist on top','One public entrance, many services: host and path rules send each visitor to the right desk, with TLS.']]},
+ {id:'config', icon:'🗒️', name:'Config & Secrets', sub:'Seasoning outside the box', steps:[
+   ['One image for everywhere','Cook once','The image is built once and never changes between environments. Settings are NOT baked in.'],
+   ['ConfigMap per environment','A notice board per house','SIT, UAT and Prod each get their own ConfigMap — same keys, different values.'],
+   ['Secret for the sensitive','Passwords in the safe','DB passwords and tokens live in Secrets, injected at runtime — never in the image, never in Git.'],
+   ['Pod starts with values','Delivered as env or files','Kubernetes hands the values to the container as environment variables or mounted files at start.'],
+   ['Change = restart','New seasoning, fresh serving','Env values are read at start, so a config change means a rollout — new pods pick up the new values.']]},
+ {id:'rbac', icon:'🪪', name:'Namespaces & RBAC', sub:'Floors + badges', steps:[
+   ['Request arrives','At the front desk','kubectl, a user, or an app inside the cluster asks the API server to do something.'],
+   ['Authentication','“Who are you?”','Certificate, token, or cloud identity (Entra ID / IAM). No identity, no entry.'],
+   ['RBAC authorization','“Does your badge open this?”','Roles list allowed verbs on resources in a namespace. Bindings attach roles to people and service accounts.'],
+   ['Admission checks','House rules','Quotas, policies and defaults are applied — e.g. “every pod must set resource limits.”'],
+   ['Done — and logged','The register remembers','The action happens and is auditable. In prod, most badges should say view, not edit.']]},
+ {id:'helm', icon:'🧩', name:'Helm', sub:'The flat-pack kit', steps:[
+   ['Pick the chart','One box, whole app','The chart holds templates for the Deployment, Service, Ingress and config — with blanks where environments differ.'],
+   ['Choose the values card','values-sit.yaml, values-uat.yaml','Replicas, image tag, URLs — each environment’s choices in one small file.'],
+   ['Helm renders','Blanks filled in','Helm merges chart + values into plain YAML — helm template shows you the result before anything is built.'],
+   ['Release is installed','Furniture built in the room','The YAML is applied and recorded as a release with a revision number.'],
+   ['Upgrade or roll back','Change the card, not the kit','New values or a new chart version → helm upgrade. Something wrong → helm rollback to the last good revision.']]},
+ {id:'debug', icon:'🔍', name:'Troubleshooting', sub:'The detective’s order', steps:[
+   ['1 · get pods','Look at the scene','One command shows every pod’s status word, restarts and age. The status word names the family of the problem.'],
+   ['2 · describe','Read the witnesses','Events show what Kubernetes did: scheduling, image pulls, probe failures, back-offs.'],
+   ['3 · logs','Hear the suspect','The app’s own words. For a crashed container use --previous — the last words before it died.'],
+   ['4 · Check the paperwork','Config, image, resources','Wrong env value? Bad image tag? Memory limit too small? Most cases close here.'],
+   ['5 · Fix small, verify','Prove it, don’t assume it','Smallest fix, then get pods again and watch it stay Running. Then write down what it was.']]}
+];
+
+var shelf = document.getElementById('shelf');
+TOPICS.forEach(function(t, i){
+  var b = document.createElement('button');
+  b.className = 'shelf-btn' + (i===0 ? ' active' : '');
+  b.setAttribute('role','tab');
+  b.innerHTML = '<span class="ic">'+t.icon+'</span><b>'+t.name+'</b><span>'+t.sub+'</span>';
+  b.addEventListener('click', function(){ showTopic(t.id); });
+  shelf.appendChild(b);
+
+  var panel = document.getElementById('panel-'+t.id);
+  var flow = panel.querySelector('.flow');
+  var detail = panel.querySelector('.step-detail');
+  t.steps.forEach(function(s, j){
+    if(j>0){ var c=document.createElement('div'); c.className='conn'; c.textContent='→'; flow.appendChild(c); }
+    var d = document.createElement('div');
+    d.className = 'step' + (j===0 ? ' on' : '');
+    d.setAttribute('role','button'); d.setAttribute('tabindex','0');
+    d.innerHTML = '<div class="n">'+(j+1)+'</div><b>'+s[0]+'</b><span>'+s[1]+'</span>';
+    function pick(){
+      flow.querySelectorAll('.step').forEach(function(x){x.classList.remove('on')});
+      d.classList.add('on');
+      detail.innerHTML = '<b>'+s[0]+' — </b>'+s[2];
+    }
+    d.addEventListener('click', pick);
+    d.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); }});
+    flow.appendChild(d);
+    if(j===0){ detail.innerHTML = '<b>'+s[0]+' — </b>'+s[2]; }
+  });
+});
+function showTopic(id){
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('active', p.id==='panel-'+id); });
+  var btns = shelf.querySelectorAll('.shelf-btn');
+  TOPICS.forEach(function(t,i){ btns[i].classList.toggle('active', t.id===id); });
+  document.getElementById('panel-'+id).scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+showTopic('cluster');
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.style.scrollBehavior = 'auto';
+}
+</script>
+<script>
+(function(){
+"use strict";
+var LS='lk-progress-v1';
+var TOTAL=TOPICS.length;
+var store={done:{},card:0};
+try{var r=localStorage.getItem(LS);if(r){var p=JSON.parse(r);if(p){if(p.done)store.done=p.done;if(typeof p.card==='number')store.card=p.card;}}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
+function mk(tag,cls,html){var d=document.createElement(tag);if(cls)d.className=cls;if(html!=null)d.innerHTML=html;return d;}
+
+var SVG_PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l9 6-9 6V2z"/></svg>';
+var SVG_PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>';
+var SVG_PREV='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2.2v12H3z"/><path d="M13 2.8v10.4L6 8z"/></svg>';
+var SVG_NEXT='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2H13v12h-2.2z"/><path d="M3 2.8v10.4L10 8z"/></svg>';
+
+var QUIZZES={
+cluster:[
+ {q:"Where is the cluster's desired state stored?",opts:["On each node","In etcd — the register book","In the YAML file on your laptop","In the container image"],a:1,why:"etcd is the single source of truth. The API server writes it; controllers read it."},
+ {q:"What does the scheduler actually do?",opts:["Runs the containers","Stores the logs","Picks which node each new pod lands on","Checks user passwords"],a:2,why:"The scheduler places pods on nodes with room. kubelet does the running."},
+ {q:"You run kubectl apply. What is the FIRST thing that receives it?",opts:["etcd","The scheduler","kubelet","The API server — the front desk"],a:3,why:"Everything enters through the API server: auth, validation, then storage in etcd."}],
+pods:[
+ {q:"What is the smallest unit Kubernetes manages?",opts:["A container","A pod","A node","A namespace"],a:1,why:"Containers live inside pods. Kubernetes schedules, networks and heals pods."},
+ {q:"Containers in the same pod share…",opts:["Nothing at all","The same image","Network (one IP, localhost) and can share storage","The same node only"],a:2,why:"Roommates in one cabin: same door (IP), same fridge (volumes), talk over localhost."},
+ {q:"A pod shows Running but gets no traffic. Likely reason?",opts:["It has failed its readiness probe, so the Service skips it","The cluster is down","Its IP changed","It needs a restart"],a:0,why:"Running ≠ Ready. Traffic only flows to pods whose readiness probe passes."}],
+deploy:[
+ {q:"You delete one pod from a 3-replica Deployment. What happens?",opts:["The app is down to 2 copies forever","Nothing — deletions are ignored","A replacement pod is created automatically","The whole Deployment restarts"],a:2,why:"The ReplicaSet keeps the count. That self-healing is the Deployment's whole job."},
+ {q:"In a rolling update, when is an old pod removed?",opts:["Immediately, all at once","After its replacement is Ready","After 24 hours","Never — old pods stay"],a:1,why:"New pod proves Ready first, then an old one goes. That is what makes it zero-downtime."},
+ {q:"The new version is bad. Your fastest safe move?",opts:["Delete the Deployment","kubectl rollout undo — back to the previous revision","Rebuild the image","Scale to zero and go home"],a:1,why:"rollout undo is the return ticket — the previous ReplicaSet is still recorded."}],
+services:[
+ {q:"Why not just use pod IPs directly?",opts:["Pod IPs are secret","Pods are replaced constantly, so their IPs keep changing","Pod IPs are too long","Services are faster"],a:1,why:"Pods are temp workers with new numbers every shift. The Service number never changes."},
+ {q:"How does a Service find its pods?",opts:["By pod name","By node","By label selector — endpoints update automatically","By age"],a:2,why:"Labels are the matchmaker. Pods with the right labels join; the endpoints list follows."},
+ {q:"Ingress adds what on top of a Service?",opts:["More replicas","Host- and path-based routing plus TLS, at one entrance","Faster containers","Extra nodes"],a:1,why:"The receptionist: shop.example.com here, api.example.com there — one public door."}],
+config:[
+ {q:"The same image must run in SIT, UAT and Prod. What changes per environment?",opts:["The image is rebuilt each time","Only the ConfigMap / Secret values","The Dockerfile","Nothing can change"],a:1,why:"Cook once. Settings live outside the image — that is the whole point of ConfigMaps."},
+ {q:"You change a ConfigMap used as env vars. Running pods…",opts:["Pick it up instantly","Must be restarted (rollout) to read the new values","Crash immediately","Ignore it forever"],a:1,why:"Env values are read at container start. New pods get new values — hence the rollout."},
+ {q:"A Kubernetes Secret is, by default…",opts:["Fully encrypted and unreadable","Base64-encoded — encoding, not encryption","Stored outside the cluster","Visible to everyone"],a:1,why:"Honest answer interviewers love: protect Secrets with RBAC, encryption at rest, or an external vault."}],
+rbac:[
+ {q:"A namespace is best described as…",opts:["A separate cluster","A floor of the building — a partition inside one cluster","A type of pod","A backup"],a:1,why:"One cluster, many floors: dev, sit, uat, prod — or one per team."},
+ {q:"In RBAC, a RoleBinding does what?",opts:["Creates a namespace","Stores passwords","Grants a Role (verbs on resources) to a user or service account","Schedules pods"],a:2,why:"Role = which doors. Binding = whose badge opens them."},
+ {q:"Fastest way to check if you may delete pods in prod?",opts:["Just try it","kubectl auth can-i delete pods -n prod","Ask the scheduler","Read etcd directly"],a:1,why:"can-i asks the badge system first — yes or no, no damage done."}],
+helm:[
+ {q:"Chart vs values file — which is which?",opts:["They are the same file","Chart = the kit of templates; values = your choices per environment","Values = the kit; chart = the choices","Chart = the built release"],a:1,why:"One flat-pack kit, many choice cards: values-sit.yaml, values-uat.yaml, values-prod.yaml."},
+ {q:"What does helm template do?",opts:["Installs the app","Renders the final YAML without installing — the plan before the apply","Deletes a release","Scans the image"],a:1,why:"Read the finished instructions before building anything. Same habit as terraform plan."},
+ {q:"A Helm release goes wrong after upgrade. Recovery?",opts:["Delete the namespace","Reinstall the cluster","helm rollback to the previous revision","Edit pods by hand"],a:2,why:"Every install/upgrade is a numbered revision. Rollback rebuilds exactly how it was."}],
+debug:[
+ {q:"A pod is in ImagePullBackOff. First suspects?",opts:["The app code","Wrong image name/tag, or missing registry credentials","Too much memory","The Service labels"],a:1,why:"The image can't be fetched. Check the tag spelling and the registry login (imagePullSecrets)."},
+ {q:"CrashLoopBackOff — which command shows WHY the app exits?",opts:["kubectl get nodes","kubectl logs <pod> --previous","kubectl get svc","kubectl top nodes"],a:1,why:"--previous reads the dead container's last words. The live one hasn't spoken yet."},
+ {q:"What does the Events section of kubectl describe usually give you?",opts:["The app's source code","What Kubernetes did — scheduling, pulls, probe failures, back-offs","The cluster bill","User passwords"],a:1,why:"Events are the witness statements. Logs are the suspect's own words. Read both."}]
+};
+
+var CARDS=[
+ {id:'cluster',icon:'☸️',name:'The Cluster',front:'Name the control plane parts — and each one’s job.',back:'API server = front desk (all requests enter here) · etcd = register of desired state · Scheduler = places pods on nodes · Controller manager = compares register vs reality · kubelet = the captain on each node who runs pods.'},
+ {id:'pods',icon:'🛖',name:'Pods',front:'What is a pod, and why not just run containers?',back:'A pod is the smallest unit Kubernetes manages: one or more containers sharing one IP, localhost networking and storage. Pods are mortal and replaceable — a Deployment owns them, you never babysit them by hand.'},
+ {id:'deploy',icon:'👥',name:'Deployments',front:'How does a rolling update keep the app up?',back:'A new ReplicaSet scales up while the old scales down: a new pod must be Ready before an old one is removed. Zero downtime — and rollout undo returns to the previous revision.'},
+ {id:'services',icon:'☎️',name:'Services',front:'Pods keep dying. How do users still reach the app?',back:'A Service gives the pods one stable IP and DNS name and load-balances across the Ready pods matching its label selector. Ingress adds host/path routing and TLS in front.'},
+ {id:'config',icon:'🗒️',name:'Config & Secrets',front:'Same image, three environments — how?',back:'Settings live outside the image: ConfigMaps for ordinary config, Secrets for sensitive values, one set per environment. The image promotes SIT → UAT → Prod unchanged; env changes need a rollout.'},
+ {id:'rbac',icon:'🪪',name:'Namespaces & RBAC',front:'How do you keep dev out of production in one cluster?',back:'Namespaces partition the cluster (floors). RBAC badges decide who can do what inside: a Role lists verbs on resources, a RoleBinding grants it. Least privilege — view in prod by default.'},
+ {id:'helm',icon:'🧩',name:'Helm',front:'Chart, values, release — define all three.',back:'Chart = the template kit for the whole app. Values = the per-environment choices that fill the blanks. Release = one installed copy of the chart, with numbered revisions you can roll back.'},
+ {id:'debug',icon:'🔍',name:'Troubleshooting',front:'A pod is CrashLoopBackOff. Your exact order?',back:'get pods (status word) → describe (Events: image pulled? back-off?) → logs --previous (the app’s own fatal error) → fix config/image/resources → get pods again to verify it stays Running.'}
+];
+
+/* ---------- shelf ticks + progress ---------- */
+var shelfBtns=document.querySelectorAll('#shelf .shelf-btn');
+shelfBtns.forEach(function(b){b.appendChild(mk('span','tick','✓'));});
+function refreshProgress(){
+  shelfBtns.forEach(function(b,i){var tk=b.querySelector('.tick');if(tk)tk.classList.toggle('show',!!store.done[TOPICS[i].id]);});
+  var n=0;TOPICS.forEach(function(t){if(store.done[t.id])n++;});
+  var pf=document.getElementById('pfill');if(pf)pf.style.width=(n/TOTAL*100)+'%';
+  var pt=document.getElementById('ptext');if(pt)pt.textContent=n+' of '+TOTAL+' topics ticked';
+  TOPICS.forEach(function(t){var bd=document.getElementById('qzbadge-'+t.id);if(bd)bd.classList.toggle('show',!!store.done[t.id]);});
+  renderChips();renderCardMeta();
+}
+
+/* ---------- flow players ---------- */
+var stoppers=[];
+function buildPlayer(t){
+  var panel=document.getElementById('panel-'+t.id);
+  var wrap=panel.querySelector('.flow-wrap');
+  var flow=panel.querySelector('.flow');
+  var steps=Array.prototype.slice.call(flow.querySelectorAll('.step'));
+  var bar=mk('div','playbar');
+  var prevB=mk('button','pbtn ghost',SVG_PREV);prevB.type='button';prevB.setAttribute('aria-label','Previous step');
+  var playB=mk('button','pbtn',SVG_PLAY);playB.type='button';playB.setAttribute('aria-label','Play the flow');
+  var nextB=mk('button','pbtn ghost',SVG_NEXT);nextB.type='button';nextB.setAttribute('aria-label','Next step');
+  var status=mk('span','pstatus','');
+  bar.appendChild(prevB);bar.appendChild(playB);bar.appendChild(nextB);bar.appendChild(status);
+  wrap.insertBefore(bar,flow);
+  var idx=0,timer=null,playing=false,prog=false;
+  steps.forEach(function(s,i){if(s.classList.contains('on'))idx=i;});
+  function setStatus(){status.textContent='Step '+(idx+1)+' of '+steps.length+(playing?' · playing':'');}
+  function setIcon(){playB.innerHTML=playing?SVG_PAUSE:SVG_PLAY;playB.setAttribute('aria-label',playing?'Pause':'Play the flow');}
+  function go(j){idx=(j+steps.length)%steps.length;prog=true;steps[idx].click();prog=false;setStatus();}
+  function stop(){if(timer){clearInterval(timer);timer=null;}playing=false;setIcon();setStatus();}
+  function start(){
+    if(idx>=steps.length-1){go(0);}else{go(idx+1);}
+    playing=true;setIcon();setStatus();
+    timer=setInterval(function(){if(idx>=steps.length-1){stop();}else{go(idx+1);}},2400);
+  }
+  playB.addEventListener('click',function(){if(playing){stop();}else{start();}});
+  prevB.addEventListener('click',function(){stop();go(idx-1);});
+  nextB.addEventListener('click',function(){stop();go(idx+1);});
+  steps.forEach(function(s,i){s.addEventListener('click',function(){if(prog)return;stop();idx=i;setStatus();});});
+  stoppers.push(stop);
+  setIcon();setStatus();
+}
+TOPICS.forEach(buildPlayer);
+document.getElementById('shelf').addEventListener('click',function(){stoppers.forEach(function(f){f();});});
+
+/* ---------- quizzes ---------- */
+function buildQuiz(t){
+  var panel=document.getElementById('panel-'+t.id);
+  var data=QUIZZES[t.id];if(!data)return;
+  var box=mk('div','quiz');
+  var head=mk('div','quiz-head','<h4>Quick check — lock it in</h4>');
+  var badge=mk('span','quiz-badge','✓ Topic ticked');badge.id='qzbadge-'+t.id;
+  head.appendChild(badge);box.appendChild(head);
+  box.appendChild(mk('p','quiz-sub','3 questions on '+t.name+'. Answer all 3 to tick this topic off — your tick is saved in this browser.'));
+  var answered=0,correct=0;
+  var result=mk('div','quiz-result');
+  data.forEach(function(item,qi){
+    var q=mk('div','q');
+    q.appendChild(mk('p','qtext',(qi+1)+'. '+item.q));
+    var opts=mk('div','opts');
+    var exp=mk('p','qexp');
+    var done=false;
+    item.opts.forEach(function(o,oi){
+      var b=mk('button','opt',o);b.type='button';
+      b.addEventListener('click',function(){
+        if(done)return;done=true;answered++;
+        var kids=opts.querySelectorAll('.opt');
+        kids.forEach(function(k){k.disabled=true;});
+        kids[item.a].classList.add('correct');
+        if(oi===item.a){correct++;exp.innerHTML='<b>Right.</b> '+item.why;}
+        else{b.classList.add('wrong');exp.innerHTML='<b>Not quite.</b> '+item.why;}
+        exp.classList.add('show');
+        if(answered===data.length){
+          var msg=correct===3?'Perfect — you could say this in an interview.':(correct===2?'Nearly there — flip this topic’s flashcard below to lock it in.':'Worth another look — re-read the flow above, then retake.');
+          result.innerHTML='You scored <b>'+correct+' of 3</b> on '+t.name+'. '+msg;
+          var rt=mk('button','retake','Retake quiz');rt.type='button';
+          rt.addEventListener('click',function(){panel.removeChild(box);buildQuiz(t);refreshProgress();});
+          result.appendChild(document.createElement('br'));result.appendChild(rt);
+          result.classList.add('show');
+          if(!store.done[t.id]){store.done[t.id]=true;save();}
+          refreshProgress();
+        }
+      });
+      opts.appendChild(b);
+    });
+    q.appendChild(opts);q.appendChild(exp);box.appendChild(q);
+  });
+  box.appendChild(result);
+  panel.appendChild(box);
+}
+TOPICS.forEach(buildQuiz);
+
+/* ---------- flashcard deck ---------- */
+var order=CARDS.map(function(c,i){return i;});
+var pos=Math.min(Math.max(store.card||0,0),CARDS.length-1);
+var flipped=false;
+var fc=document.getElementById('fc');
+function curCard(){return CARDS[order[pos]];}
+function renderCard(){
+  var c=curCard();flipped=false;fc.classList.remove('flipped');
+  document.getElementById('fcIcon').textContent=c.icon;
+  document.getElementById('fcName').textContent=c.name;
+  document.getElementById('fcQ').textContent=c.front;
+  document.getElementById('fcNameB').textContent=c.name+' — the answer';
+  document.getElementById('fcA').textContent=c.back;
+  document.getElementById('deckCount').textContent='Card '+(pos+1)+' of '+CARDS.length;
+  renderCardMeta();renderChips();
+  store.card=pos;save();
+}
+function renderCardMeta(){
+  var d=document.getElementById('fcDone');if(!d)return;var c=curCard();
+  if(store.done[c.id]){d.textContent='✓ You have ticked this topic';d.className='fc-done';}
+  else{d.textContent='Finish this topic’s quiz to tick it off';d.className='fc-done no';}
+}
+function renderChips(){
+  var wrap=document.getElementById('deckChips');if(!wrap)return;wrap.innerHTML='';
+  CARDS.forEach(function(c,i){
+    var ch=mk('button','chip',c.icon+' '+c.name+' <span class="ck">✓</span>');ch.type='button';
+    if(store.done[c.id])ch.classList.add('done');
+    if(order[pos]===i)ch.classList.add('cur');
+    ch.addEventListener('click',function(){pos=order.indexOf(i);renderCard();});
+    wrap.appendChild(ch);
+  });
+}
+function flip(){flipped=!flipped;fc.classList.toggle('flipped',flipped);}
+fc.addEventListener('click',flip);
+document.getElementById('dcFlip').addEventListener('click',flip);
+document.getElementById('dcPrev').addEventListener('click',function(){pos=(pos-1+order.length)%order.length;renderCard();});
+document.getElementById('dcNext').addEventListener('click',function(){pos=(pos+1)%order.length;renderCard();});
+document.getElementById('dcShuffle').addEventListener('click',function(){
+  for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=order[i];order[i]=order[j];order[j]=tmp;}
+  pos=0;renderCard();
+});
+renderCard();
+refreshProgress();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var out=document.getElementById('termOut');
+var input=document.getElementById('termInput');
+var apiFixed=false;
+var suffixChars='abcdefghijklmnopqrstuvwxyz0123456789';
+function newSuffix(){var s='';for(var i=0;i<5;i++){s+=suffixChars[Math.floor(Math.random()*suffixChars.length)];}return s;}
+var pods=[
+ {name:'web-app-7d9c4b6f8-m2x9p',ready:'1/1',status:'Running',restarts:0,age:'2d',owner:'deployment/web-app',node:'aks-nodepool1-000000',image:'web-app:1.4.2',kind:'web'},
+ {name:'web-app-7d9c4b6f8-qz47n',ready:'1/1',status:'Running',restarts:0,age:'2d',owner:'deployment/web-app',node:'aks-nodepool1-000001',image:'web-app:1.4.2',kind:'web'},
+ {name:'web-app-7d9c4b6f8-h8vtd',ready:'1/1',status:'Running',restarts:0,age:'2d',owner:'deployment/web-app',node:'aks-nodepool1-000000',image:'web-app:1.4.2',kind:'web'},
+ {name:'api-5c8f7d9b6-w3r7k',ready:'0/1',status:'CrashLoopBackOff',restarts:14,age:'3h',owner:'deployment/api',node:'aks-nodepool1-000001',image:'api:2.1.0',kind:'api'},
+ {name:'redis-0',ready:'1/1',status:'Running',restarts:1,age:'5d',owner:'statefulset/redis',node:'aks-nodepool1-000000',image:'redis:7.2',kind:'redis'}
+];
+var sysPods=[
+ {ns:'kube-system',name:'coredns-7db6d8ff4d-8xk2p',ready:'1/1',status:'Running',restarts:0,age:'12d'},
+ {ns:'kube-system',name:'coredns-7db6d8ff4d-m5zt9',ready:'1/1',status:'Running',restarts:0,age:'12d'},
+ {ns:'kube-system',name:'kube-proxy-4h8vn',ready:'1/1',status:'Running',restarts:0,age:'12d'},
+ {ns:'kube-system',name:'kube-proxy-t7w2q',ready:'1/1',status:'Running',restarts:0,age:'12d'}
+];
+function pad(s,n){s=String(s);while(s.length<n)s+=' ';return s;}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function print(html){var d=document.createElement('div');d.innerHTML=html;out.appendChild(d);out.scrollTop=out.scrollHeight;}
+function line(txt,cls){print('<span'+(cls?' class="'+cls+'"':'')+'>'+esc(txt)+'</span>');}
+function findPod(name){
+  for(var i=0;i<pods.length;i++){if(pods[i].name===name||pods[i].name.indexOf(name)===0)return pods[i];}
+  return null;
+}
+function getPods(all){
+  if(all){
+    line(pad('NAMESPACE',14)+pad('NAME',30)+pad('READY',7)+pad('STATUS',18)+pad('RESTARTS',10)+'AGE','t-dim');
+    pods.forEach(function(p){line(pad('default',14)+pad(p.name,30)+pad(p.ready,7)+pad(p.status,18)+pad(p.restarts,10)+p.age,p.status==='Running'?'':'t-warn');});
+    sysPods.forEach(function(p){line(pad(p.ns,14)+pad(p.name,30)+pad(p.ready,7)+pad(p.status,18)+pad(p.restarts,10)+p.age);});
+  }else{
+    line(pad('NAME',28)+pad('READY',7)+pad('STATUS',18)+pad('RESTARTS',10)+'AGE','t-dim');
+    pods.forEach(function(p){line(pad(p.name,28)+pad(p.ready,7)+pad(p.status,18)+pad(p.restarts,10)+p.age,p.status==='Running'?'':'t-warn');});
+  }
+}
+function describe(p){
+  line('Name:           '+p.name);
+  line('Namespace:      default');
+  line('Node:           '+p.node+'/10.0.0.'+(p.node.slice(-1)==='1'?'5':'4'));
+  line('Controlled By:  '+p.owner);
+  line('Containers:');
+  line('  app:');
+  line('    Image:        '+p.image);
+  if(p.kind==='api'&&!apiFixed){
+    line('    State:        Waiting','t-warn');
+    line('      Reason:     CrashLoopBackOff','t-warn');
+    line('    Last State:   Terminated','t-bad');
+    line('      Reason:     Error (exit code 1)','t-bad');
+    line('    Restart Count: '+p.restarts);
+    line('Events:','t-dim');
+    line('  Normal   Pulled     Successfully pulled image "api:2.1.0"');
+    line('  Normal   Created    Created container app');
+    line('  Normal   Started    Started container app');
+    line('  Warning  BackOff    Back-off restarting failed container','t-warn');
+    line('The image pulled fine — this is NOT an image problem. The app itself keeps exiting. Read its last words: kubectl logs '+p.name+' --previous','t-dim');
+  }else{
+    line('    State:        Running','t-ok');
+    line('    Ready:        True');
+    line('    Restart Count: '+p.restarts);
+    line('Events:','t-dim');
+    line('  Normal   Scheduled  Successfully assigned default/'+p.name+' to '+p.node);
+    line('  Normal   Pulled     Successfully pulled image "'+p.image+'"');
+    line('  Normal   Created    Created container app');
+    line('  Normal   Started    Started container app');
+  }
+}
+function logs(p,prev){
+  if(p.kind==='api'){
+    if(apiFixed){
+      line('api listening on :8080');
+      line('db: connected to postgres://db:5432/app');
+      line('GET /health 200 · GET /orders 200 · POST /orders 201');
+    }else{
+      line('starting api v2.1.0 …');
+      line('config: loaded 11 settings');
+      line('FATAL: DATABASE_URL is not set — refusing to start','t-bad');
+      line('exit code 1','t-bad');
+      if(prev)line('(these were the previous container’s last words — the current one is still crash-looping)','t-dim');
+    }
+  }else if(p.kind==='web'){
+    line('10.0.0.8 - - "GET / HTTP/1.1" 200 4312');
+    line('10.0.0.9 - - "GET /products HTTP/1.1" 200 9021');
+    line('10.0.0.8 - - "GET /health HTTP/1.1" 200 2');
+  }else{
+    line('Redis is ready to accept connections on port 6379');
+    line('Background saving started');
+  }
+}
+function deletePod(p){
+  line('pod "'+p.name+'" deleted');
+  var idx=pods.indexOf(p);
+  if(p.kind==='redis'){
+    pods[idx]={name:'redis-0',ready:'1/1',status:'Running',restarts:0,age:'6s',owner:p.owner,node:p.node,image:p.image,kind:'redis'};
+    line('↳ the StatefulSet noticed — redis-0 is already coming back with the same name. Stateful pods keep their identity.','t-dim');
+  }else{
+    var base=p.name.split('-').slice(0,-1).join('-');
+    var np={name:base+'-'+newSuffix(),ready:p.ready,status:p.status,restarts:0,age:'5s',owner:p.owner,node:p.node,image:p.image,kind:p.kind};
+    if(p.kind==='web'){np.ready='1/1';np.status='Running';}
+    if(p.kind==='api'){
+      if(apiFixed){np.ready='1/1';np.status='Running';}
+      else{np.ready='0/1';np.status='CrashLoopBackOff';np.restarts=1;}
+    }
+    pods[idx]=np;
+    line('↳ '+p.owner+' noticed the count drop — replacement pod '+np.name+' is starting. That is self-healing.','t-dim');
+    if(p.kind==='api'&&!apiFixed)line('↳ note: the replacement is crash-looping too — deleting a pod never fixes a config problem. The Deployment replaces pods; it cannot fix what is inside them.','t-warn');
+  }
+}
+function help(){
+  line('Commands this terminal knows:','t-dim');
+  line('  kubectl get pods [-A]        list pods (add -A for every namespace)');
+  line('  kubectl get nodes            the ships of the harbour');
+  line('  kubectl get svc              services — the stable phone numbers');
+  line('  kubectl get deployments      the shift managers');
+  line('  kubectl describe pod <name>  the full story + Events');
+  line('  kubectl logs <name> [--previous]   what the app is saying');
+  line('  kubectl delete pod <name>    delete it — watch it heal');
+  line('  kubectl scale deployment web-app --replicas=N');
+  line('  kubectl set env deployment/api DATABASE_URL=...   the fix');
+  line('  kubectl rollout status deployment/<name>');
+  line('  clear · help');
+}
+function run(raw){
+  var cmd=raw.trim().replace(/\s+/g,' ');
+  print('<span class="t-cmd">$ '+esc(cmd)+'</span>');
+  if(!cmd)return;
+  var low=cmd.toLowerCase();
+  if(low==='clear'){out.innerHTML='';return;}
+  if(low==='help'){help();return;}
+  if(low.indexOf('kubectl ')!==0&&low!=='kubectl'){line('command not found: '+cmd.split(' ')[0]+' — this terminal only speaks kubectl. Type "help".','t-warn');return;}
+  var parts=cmd.split(' ');
+  var verb=parts[1]||'';
+  if(verb==='get'){
+    var what=parts[2]||'';
+    if(what==='pods'||what==='pod'||what==='po'){getPods(low.indexOf(' -a')>-1||low.indexOf('--all-namespaces')>-1);return;}
+    if(what==='nodes'||what==='node'){
+      line(pad('NAME',26)+pad('STATUS',10)+pad('ROLES',14)+'VERSION','t-dim');
+      line(pad('aks-nodepool1-000000',26)+pad('Ready',10)+pad('agentpool',14)+'v1.30.0');
+      line(pad('aks-nodepool1-000001',26)+pad('Ready',10)+pad('agentpool',14)+'v1.30.0');
+      return;
+    }
+    if(what==='svc'||what==='service'||what==='services'){
+      line(pad('NAME',14)+pad('TYPE',14)+pad('CLUSTER-IP',14)+pad('PORT(S)',10)+'AGE','t-dim');
+      line(pad('kubernetes',14)+pad('ClusterIP',14)+pad('10.0.0.1',14)+pad('443/TCP',10)+'12d');
+      line(pad('web-app',14)+pad('LoadBalancer',14)+pad('10.0.12.4',14)+pad('80/TCP',10)+'2d');
+      line(pad('api',14)+pad('ClusterIP',14)+pad('10.0.12.9',14)+pad('8080/TCP',10)+'3h');
+      return;
+    }
+    if(what==='deployments'||what==='deployment'||what==='deploy'){
+      var webCount=0;pods.forEach(function(p){if(p.kind==='web')webCount++;});
+      line(pad('NAME',12)+pad('READY',8)+pad('UP-TO-DATE',12)+pad('AVAILABLE',11)+'AGE','t-dim');
+      line(pad('web-app',12)+pad(webCount+'/'+webCount,8)+pad(webCount,12)+pad(webCount,11)+'2d');
+      line(pad('api',12)+pad((apiFixed?'1/1':'0/1'),8)+pad('1',12)+pad((apiFixed?'1':'0'),11)+'3h',apiFixed?'':'t-warn');
+      return;
+    }
+    if(what==='events'){
+      line('LAST SEEN   TYPE      REASON    OBJECT              MESSAGE','t-dim');
+      line('2m          Normal    Pulled    pod/redis-0         Successfully pulled image "redis:7.2"');
+      if(!apiFixed){var apx=findPod('api-');line('12s         Warning   BackOff   pod/'+(apx?apx.name:'api')+'   Back-off restarting failed container','t-warn');}
+      else line('40s         Normal    ScalingReplicaSet   deployment/api   Scaled up replica set to 1','t-ok');
+      return;
+    }
+    line('the practice terminal does not stock "'+what+'" yet — try pods, nodes, svc, deployments or events.','t-warn');return;
+  }
+  if(verb==='describe'){
+    var dp=findPod(parts[3]||'');
+    if(!dp){line('Error from server (NotFound): pods "'+(parts[3]||'')+'" not found','t-bad');return;}
+    describe(dp);return;
+  }
+  if(verb==='logs'){
+    var lp=findPod(parts[2]||'');
+    if(!lp){line('Error from server (NotFound): pods "'+(parts[2]||'')+'" not found','t-bad');return;}
+    logs(lp,low.indexOf('--previous')>-1||low.indexOf(' -p')>-1);return;
+  }
+  if(verb==='delete'&&parts[2]==='pod'){
+    var xp=findPod(parts[3]||'');
+    if(!xp){line('Error from server (NotFound): pods "'+(parts[3]||'')+'" not found','t-bad');return;}
+    deletePod(xp);return;
+  }
+  if(verb==='scale'){
+    var m=low.match(/--replicas=(\d)/);
+    if(low.indexOf('web-app')>-1&&m){
+      var n=parseInt(m[1],10);
+      if(n<1||n>6){line('replicas must be between 1 and 6 in this practice cluster.','t-warn');return;}
+      var webs=pods.filter(function(p){return p.kind==='web';});
+      while(webs.length<n){var np={name:'web-app-7d9c4b6f8-'+newSuffix(),ready:'1/1',status:'Running',restarts:0,age:'8s',owner:'deployment/web-app',node:'aks-nodepool1-000001',image:'web-app:1.4.2',kind:'web'};pods.splice(3,0,np);webs.push(np);}
+      while(webs.length>n){var victim=webs.pop();pods.splice(pods.indexOf(victim),1);}
+      line('deployment.apps/web-app scaled');
+      line('↳ the manager adjusted the roster: '+n+' web-app pods now. Run kubectl get pods to see.','t-dim');
+      return;
+    }
+    line('this practice cluster only scales deployment/web-app — e.g. kubectl scale deployment web-app --replicas=5','t-warn');return;
+  }
+  if(verb==='set'&&parts[2]==='env'){
+    if(low.indexOf('deployment/api')>-1&&low.indexOf('database_url=')>-1){
+      if(apiFixed){line('deployment.apps/api env updated (it was already set — no harm done)');return;}
+      apiFixed=true;
+      var ap=findPod('api-');
+      ap.name='api-5c8f7d9b6-'+newSuffix();ap.ready='1/1';ap.status='Running';ap.restarts=0;ap.age='15s';
+      line('deployment.apps/api env updated');
+      line('↳ rolling out: new pods start WITH the setting, prove Ready, then replace the crash-looping ones…','t-dim');
+      line('✓ FIXED. The api pod is Running. Run kubectl get pods and take the win.','t-ok');
+      return;
+    }
+    line('that env change is not the one this cluster needs — the sick pod is missing DATABASE_URL.','t-warn');return;
+  }
+  if(verb==='rollout'&&parts[2]==='status'){
+    var dep=(parts[3]||'').replace('deployment/','');
+    if(dep==='api'&&!apiFixed){line('Waiting for deployment "api" rollout to finish: 0 of 1 updated replicas are available…','t-warn');return;}
+    line('deployment "'+dep+'" successfully rolled out','t-ok');return;
+  }
+  if(verb==='version'){line('Client Version: v1.30.0');line('Kustomize Version: v5.0.4');return;}
+  if(verb==='cluster-info'){line('Kubernetes control plane is running at https://aks-prod.hcp.australiaeast.azmk8s.io:443');line('CoreDNS is running at https://aks-prod.hcp.australiaeast.azmk8s.io:443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy');return;}
+  line('this practice terminal knows a small set of commands — type "help" to see them.','t-warn');
+}
+input.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){var v=input.value;input.value='';run(v);}
+});
+document.querySelector('.term').addEventListener('click',function(){input.focus();});
+var CHIP_CMDS=['help','kubectl get pods','kubectl get nodes','kubectl get svc','kubectl get deployments','kubectl describe pod api-5c8f7d9b6-w3r7k','kubectl logs api-5c8f7d9b6-w3r7k --previous','kubectl delete pod web-app-7d9c4b6f8-m2x9p','kubectl scale deployment web-app --replicas=5','kubectl set env deployment/api DATABASE_URL=postgres://db:5432/app'];
+var chips=document.getElementById('termChips');
+CHIP_CMDS.forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.className='tchip';b.textContent=c;
+  b.addEventListener('click',function(){run(c);input.focus();});
+  chips.appendChild(b);
+});
+line('Welcome to the pretend cluster "aks-prod" — 2 nodes, 5 pods, 1 problem.','t-dim');
+line('Every command here is real kubectl; only the cluster is pretend. Type "help", or tap a chip below.','t-dim');
+line('Start the detective work:  kubectl get pods','t-dim');
+})();
+</script>
+</body>
+</html>
